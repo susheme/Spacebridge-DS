@@ -2,11 +2,11 @@
 
 > Property List — образец нового стиля текстов DS; живёт в list.js.
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-09-15), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
 **Факты из кода:**
 - Файлы: `js/components/list.js` (1073 строк) + `css/components/list.css` (261 строк)
 - Файл общий с: `list`
-- Load order: 24/53 в `index.html`
+- Load order: 24/54 в `index.html`
 - Deps: `toggles`, `buttons`, `status` (см. `js/_index.js`)
 - Используют его: никто
 - Public API: `sbSelectInfoCell`, `sbMkInfoCell`, `sbMkPropertyCell`, `sbMkPropertyList`

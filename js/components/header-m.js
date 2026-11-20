@@ -18,7 +18,7 @@ window.COMP_CSS.headerM = `.sb-header-m {
   background: var(--background);
   container-type: inline-size;
 }
-/* divider — опциональный нижний бордер (separator). Toggled через sbMkHeaderM({divider:true}). */
+/* Нижний разделитель включён по умолчанию в sbMkHeaderM. */
 .sb-header-m.has-divider { border-bottom: var(--border-width-1) solid var(--border-soft); }
 
 .sb-header-m-left,
@@ -69,7 +69,7 @@ window.COMP_CSS.headerM = `.sb-header-m {
 // содержимое карточки и свой класс на обёртку. Общий список
 // SB_DEMO_MORE_ITEMS живёт в context-menu.js.
 (() => {
-  function mkHeaderM({ slotLeft, title, slotRight, divider = false } = {}) {
+  function mkHeaderM({ slotLeft, title, slotRight, divider = true } = {}) {
     const hasLeft  = slotLeft  != null && slotLeft  !== false && slotLeft  !== '';
     const hasTitle = title     != null && title     !== false && title     !== '';
     const hasRight = slotRight != null && slotRight !== false && slotRight !== '';
@@ -79,8 +79,7 @@ window.COMP_CSS.headerM = `.sb-header-m {
     const left = leftInner ? `<div class="sb-header-m-left">${leftInner}</div>` : '';
     const right = hasRight ? `<div class="sb-header-m-right">${slotRight}</div>` : '';
 
-    // divider — нижний бордер (separator). Default OFF: Header M живёт внутри
-    // разных контейнеров, линия включается потребителем по месту.
+    // Нижний разделитель включён по умолчанию, как у Header L.
     const cls = 'sb-header-m' + (divider ? ' has-divider' : '');
     return `<div class="${cls}">${left}${right}</div>`;
   }

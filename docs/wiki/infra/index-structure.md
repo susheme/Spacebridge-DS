@@ -140,6 +140,21 @@ window.COMP_CSS.<key> = `...`;  // зеркало CSS-файла для code pan
 4. Добавить в NAV (`js/core.js`): `{ id: 'name', label: 'Name', inProgress: true }`
 5. Добавить строку в `js/_index.js`
 
+### Запланированные разделы Material (02.11.2026)
+
+По сверке `список material компонентов для стилизации/ds-material-gaps.md`
+в NAV добавлены разделы без реализации (Coming Soon):
+
+- Navigation: Stepper (`stepper`).
+- Data Display: Expansion Panel / Accordion (`accordion`).
+- Forms: Chip Input (`chip-input`), Datepicker / Calendar (`datepicker`),
+  Option Groups (`option-groups`), Timepicker (`timepicker`).
+
+Datepicker реализован 10.11.2026 (In Progress), см. [datepicker](../components/datepicker.md).
+Для остальных используется штатная страница Coming Soon; CSS/JS компонентов и
+подключений в `index.html` пока нет. Option Groups — группировка опций
+Selectors; Chip Input — ввод и удаление значений, отдельный от существующих Chips/Tags.
+
 ### NAV статусы
 - `inProgress: true` — оранжевая точка "In Progress"
 - `ready: true` — зелёная точка (после приёмки дизайнером)

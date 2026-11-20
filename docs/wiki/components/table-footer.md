@@ -2,10 +2,10 @@
 
 > Pagination (центр) + «Selected: N» (право); page-size селектора нет — см. BACKLOG.md.
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-09-15), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
 **Факты из кода:**
 - Файлы: `js/components/table-footer.js` (171 строк) + `css/components/table-footer.css` (37 строк)
-- Load order: 35/53 в `index.html`
+- Load order: 36/54 в `index.html`
 - Deps: `pagination` (см. `js/_index.js`)
 - Используют его: никто
 - Public API: `sbMkTableFooter`

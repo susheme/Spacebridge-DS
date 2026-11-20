@@ -2,10 +2,10 @@
 
 > Password Input — скелет; заметки заполняются по ходу работы.
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-09-15), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
 **Факты из кода:**
 - Файлы: `js/components/password.js` (201 строк) + `css/components/password.css` (53 строк)
-- Load order: 19/53 в `index.html`
+- Load order: 19/54 в `index.html`
 - Deps: `input` (см. `js/_index.js`)
 - Используют его: никто
 - Public API: `sbPwToggle`, `sbMkPassword`, `sbMkPasswordField`

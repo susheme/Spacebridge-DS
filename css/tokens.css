@@ -289,6 +289,13 @@
   --textarea-max-width: 956px;
   --textarea-max-height: 720px;
 
+  /* ───────── FIELDSET ───────── */
+  /* Figma Dimensions/Fieldset */
+  --fieldset-min-width: 320px;
+  --fieldset-max-width: 1024px;
+  --fieldset-min-height: 320px;
+  --fieldset-max-height: 800px;
+
   /* ───────── STATUS TEXT (Badge-Status) ───────── */
   /* Figma Dimensions-DS/Status-Text */
   --status-text-min-width: 40px;
@@ -412,6 +419,7 @@
      секцию выше — расположение строк он не трогает. */
   --content-max-width: 2000px;
   --content-min-width: 392px;
+
 }
 
 /* Color tokens injected by COLOR_TOKENS script in <head> — не редактируй здесь */
@@ -428,6 +436,7 @@
     --content-max-width: 3000px;
     --content-max-width-text: 720px;
     --content-min-width: 800px;
+    --fieldset-max-width: 1280px;
     --gap-horiz-lg: 24px;
     --gap-horiz-m: 16px;
     --gap-horiz-s: 8px;

@@ -119,4 +119,9 @@
 
 - [asap-after-app-host.md](plans/asap-after-app-host.md) — ASAP-лист DS по итогам догфуда App Host: Table selectable:false, экспорт Password, uploader-адаптив, паддинги Cards, app-shell рецепт
 - [dogfood-headers.md](plans/dogfood-headers.md) — затащить Header L/M/Section в хром самой DS (отдельный заход)
+- [fieldset-brief.md](plans/fieldset-brief.md) — бриф заказчика на Fieldset: Framed/Plain, слоты (title/description/title-action/body), плотности, disabled; для отрисовки в Figma
 - [angular-adoption.md](plans/angular-adoption.md) — свой npm-пакет стилей для будущих Angular-проектов; ngx-spacebridge не трогаем; созвон ~14–15.09.2026
+
+- [gui-composition.md](infra/gui-composition.md) — сборка приложения из Page, Nav Bar, Side Navigation, Headers и Section Header; пример DPM.
+
+- [Fieldsets — One Line View](components/fieldsets.md): оболочка формы, Header L + прокрутка + Action Bar.

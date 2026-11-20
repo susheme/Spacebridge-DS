@@ -2,10 +2,10 @@
 
 > Selectors / Dropdowns — скелет; заметки заполняются по ходу работы.
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-09-15), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
 **Факты из кода:**
 - Файлы: `js/components/selectors.js` (332 строк) — CSS-файла нет
-- Load order: 27/53 в `index.html`
+- Load order: 27/54 в `index.html`
 - Deps: `chevron`, `input`, `popover`, `context-menu` (см. `js/_index.js`)
 - Используют его: никто
 - Public API: `sbMkSel`, `sbMkSelRow`, `sbMkSelField`
@@ -15,3 +15,7 @@
 ## Заметки
 
 —
+
+18.11.2026: убрана собственная заливка `.sb-sel-right` во всех состояниях, включая selected/critical/disabled. Видна заливка родительского селектора. Chevron и разделитель не изменены. CSS: `css/components/selector.css`, зеркало `COMP_CSS.selector` синхронизировано.
+
+18.11.2026: визуальный стиль выровнен с Text Fields / Input: radius-4, без разделителя справа, disabled border-soft/cursor not-allowed, фон background при focus/open/selected. Базовые размеры, типографика и заливки используют общие text-field токены. Правый слот остаётся прозрачным; Chevron и выбор значения сохранены.

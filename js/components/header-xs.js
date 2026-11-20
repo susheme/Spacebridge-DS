@@ -16,6 +16,7 @@ window.COMP_CSS.headerXs = `.sb-header-xs {
   align-items: center;
   gap: var(--gap-vert-xxs);
   border-radius: var(--radius-12) var(--radius-12) 0 0;
+  border-bottom: var(--border-width-1) solid var(--border-soft);
   background: var(--background);
 }
 

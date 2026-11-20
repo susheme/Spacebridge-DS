@@ -896,6 +896,23 @@ input[type="checkbox"].sb-checkbox:checked::after {
 /* Текстовый предел: на пяти тысячах пикселей строка нечитаема — глаз теряет
    начало следующей. Для статей, настроек, документации. */
 .sb-page.width-text { max-width: var(--content-max-width-text); }
+
+/* Панель: плоскость --background под контент экрана, поле страницы остаётся
+   --surface-1. Для форменных экранов — настройки, таблицы, формы. Вариант,
+   а не дефолт: экрану из карточек панель вредит — карточка и панель одного
+   цвета, граница между ними пропадает. */
+.sb-page-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-vert-m);
+  min-width: 0;
+  box-sizing: border-box;
+  padding: var(--pad-vert-16) var(--pad-horiz-16);
+  border-radius: var(--radius-8);
+  background: var(--background);
+  /* Shadow-S — как у Cards. */
+  box-shadow: 0 2px 8px 0 var(--shadow-overlay);
+}
 /* --- [/SYNC:grid-system] --- */
 
 /* ── Демо (в SYNC-блок НЕ входит: в code panel этим классам делать нечего) ── */
@@ -916,6 +933,13 @@ input[type="checkbox"].sb-checkbox:checked::after {
    не видно — сам контейнер невидим по определению. */
 .sb-gs-frame {
   border: var(--border-width-1) dashed var(--border);
+  border-radius: var(--radius-8);
+  padding: var(--pad-vert-16) var(--pad-horiz-0);
+}
+/* Серое поле страницы для демо панели: превью доксайта лежит на --background,
+   и без этой подложки панель того же цвета не видна. */
+.sb-gs-field {
+  background: var(--surface-1);
   border-radius: var(--radius-8);
   padding: var(--pad-vert-16) var(--pad-horiz-0);
 }

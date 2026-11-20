@@ -2,10 +2,10 @@
 
 > Header L — скелет; заметки заполняются по ходу работы.
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-09-15), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
 **Факты из кода:**
-- Файлы: `js/components/header-l.js` (562 строк) + `css/components/header-l.css` (95 строк)
-- Load order: 46/53 в `index.html`
+- Файлы: `js/components/header-l.js` (569 строк) + `css/components/header-l.css` (99 строк)
+- Load order: 47/54 в `index.html`
 - Deps: `buttons`, `popover`, `context-menu`, `tool-bar` (см. `js/_index.js`)
 - Используют его: никто
 - Public API: `sbMkHeaderL`, `sbMkHeaderLActions`, `sbHeaderLSyncMenu`

@@ -2,10 +2,10 @@
 
 > Однострочное поле; фабрики sbMkTextField/sbMkField экспортированы (потребитель — Dialogues form).
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-09-15), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
 **Факты из кода:**
 - Файлы: `js/components/input.js` (249 строк) + `css/components/input.css` (79 строк)
-- Load order: 17/53 в `index.html`
+- Load order: 17/54 в `index.html`
 - Deps: нет (см. `js/_index.js`)
 - Используют его: `textarea`, `password`, `selectors`, `pagination`, `dialogues`
 - Public API: `sbMkTextField`, `sbMkField`

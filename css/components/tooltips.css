@@ -123,4 +123,19 @@
   top: 50%;
   transform: translateY(-50%) rotate(-90deg);
 }
+/* Top-layer tooltip: fixed coordinates are measured from its trigger.
+   Reset native popover defaults and the placement transforms above. */
+.sb-tooltip-wrap > .sb-tooltip[data-floating] {
+  position: fixed;
+  overflow: visible;
+  inset: auto;
+  margin: 0;
+  border: none;
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+  max-width: min(192px, calc(100vw - 16px));
+}
+.sb-tooltip-wrap.is-managed > .sb-tooltip:not([data-floating]) { opacity: 0; visibility: hidden; }
 /* --- [/SYNC:tooltips] --- */

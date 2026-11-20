@@ -38,19 +38,16 @@ var SHELL_CSS = [
   '.demo-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--gap-vert-lg);',
   '  padding-top:var(--pad-vert-24);padding-bottom:var(--pad-vert-24);}',
   '.demo-footer{flex-shrink:0;overflow-x:auto;}',
-  '.demo-panel{width:100%;box-sizing:border-box;flex:1;min-height:0;',
-  '  display:flex;flex-direction:column;}',
-  // Sticky-хэдэр (догма sticky-headers.md): у скролл-зоны паддинг сверху 0,
-  // хэдэр full-bleed перекрывает боковые паддинги плоскости своим фоном.
-  // Хэдэр панели ВНЕ скролл-зоны (паттерн 2 из доков Nav Bar): скроллбар
-  // упирается в низ хэдэра, а не едет за ним. Специфичность против
-  // pkg-правила .sb-card>.sb-card-body:first-child{padding:16}.
-  '.sb-card.demo-panel>.sb-card-body:first-child{flex:1;min-height:0;padding:0;',
-  '  display:flex;flex-direction:column;gap:0;}',
+  // Панель — штатный sbMkPage({ panel: true }). App-shell-переопределения:
+  // панель забирает высоту зоны; паддинги и gap уходят в 0 — хэдэр лежит
+  // full-bleed ВНЕ скролл-зоны (догма sticky-headers.md, паттерн 2 из доков
+  // Nav Bar): скроллбар упирается в низ хэдэра, а не едет за ним. Паддинги
+  // контента несёт .demo-panel-scroll.
+  '.demo-main>.sb-page-panel{flex:1;min-height:0;padding:0;gap:0;}',
   // Компонентные значения не подменяются: только снятие max-width:1024
-  // (full-width панели шире) и верхние углы панели (radius-8, как .sb-card;
+  // (full-width панели шире) и верхние углы хэдэра (radius-8, как у панели;
   // в 0 уходит только Nav Bar — он упирается в углы окна).
-  '.demo-panel .sb-header-l{max-width:none;',
+  '.demo-main .sb-header-l{max-width:none;',
   '  border-radius:var(--radius-8) var(--radius-8) var(--radius-0) var(--radius-0);}',
   // Скролл-зона под хэдэром; паддинги — те же, что были у тела панели.
   '.demo-panel-scroll{flex:1;min-height:0;overflow-y:auto;padding:var(--pad-vert-16) var(--pad-horiz-16);',
@@ -216,16 +213,12 @@ var eventsBody =
     ],
   })
   + '<div class="demo-scroll">'
-  + sbMkPage({ cls: 'demo-main', content:
-      sbMkCard({
-        border: true,
-        cls: 'demo-panel',
-        body: eventsHeader
-          + '<div class="demo-panel-scroll">'
-          + sbMkButtonWithLabel({ icon: 'filter-line', text: 'Filter', side: 'right' })
-          + '<div class="demo-table-frame">' + eventsTable + '</div>'
-          + '</div>',
-      }) })
+  + sbMkPage({ cls: 'demo-main', panel: true, content:
+      eventsHeader
+      + '<div class="demo-panel-scroll">'
+      + sbMkButtonWithLabel({ icon: 'filter-line', text: 'Filter', side: 'right' })
+      + '<div class="demo-table-frame">' + eventsTable + '</div>'
+      + '</div>' })
   + '</div>'
   + infoFooter();
 
@@ -307,26 +300,22 @@ var mgmtBody =
     ],
   })
   + '<div class="demo-scroll">'
-  + sbMkPage({ cls: 'demo-main', content:
-      sbMkCard({
-        border: true,
-        cls: 'demo-panel',
-        body: sbMkHeaderL({ title: 'Management' })
-        + '<div class="demo-panel-scroll">'
-        + sbMkFlex({ gap: 'lg', wrap: true, full: true, content:
-            sbMkFlexItem({ grow: 2, basis: '480px', content: '<div class="demo-stack">'
-              + sectionHeader('Update')
-              + '<div class="demo-table-frame">' + updateTable + '</div>'
-              + '</div>' })
-            + sbMkFlexItem({ grow: 1, basis: '280px', content: '<div class="demo-stack">'
-              + sectionHeader('Control') + backupCard + '</div>' }) })
-        + sbMkFlex({ gap: 'lg', wrap: true, full: true, content:
-            sbMkFlexItem({ grow: 2, basis: '480px', content: '<div class="demo-stack">'
-              + sectionHeader('Management') + mgmtCard + '</div>' })
-            + sbMkFlexItem({ grow: 1, basis: '280px', content: '<div class="demo-stack">'
-              + sectionHeader('NTP') + ntpCard + '</div>' }) })
-        + '</div>',
-      }) })
+  + sbMkPage({ cls: 'demo-main', panel: true, content:
+      sbMkHeaderL({ title: 'Management' })
+      + '<div class="demo-panel-scroll">'
+      + sbMkFlex({ gap: 'lg', wrap: true, full: true, content:
+          sbMkFlexItem({ grow: 2, basis: '480px', content: '<div class="demo-stack">'
+            + sectionHeader('Update')
+            + '<div class="demo-table-frame">' + updateTable + '</div>'
+            + '</div>' })
+          + sbMkFlexItem({ grow: 1, basis: '280px', content: '<div class="demo-stack">'
+            + sectionHeader('Control') + backupCard + '</div>' }) })
+      + sbMkFlex({ gap: 'lg', wrap: true, full: true, content:
+          sbMkFlexItem({ grow: 2, basis: '480px', content: '<div class="demo-stack">'
+            + sectionHeader('Management') + mgmtCard + '</div>' })
+          + sbMkFlexItem({ grow: 1, basis: '280px', content: '<div class="demo-stack">'
+            + sectionHeader('NTP') + ntpCard + '</div>' }) })
+      + '</div>' })
   + '</div>'
   + infoFooter();
 

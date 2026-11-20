@@ -1,0 +1,92 @@
+body{margin:0;background:var(--surface-1);color:var(--text-primary)}
+body{height:100vh;overflow:hidden}
+#dpm{height:100%;display:flex;flex-direction:column}.dpm-top{flex-shrink:0}
+.dpm-brand{color:var(--primary);font-size:var(--title-font-size-l)}
+.dpm-layout{display:flex;flex:1;min-height:0}
+.dpm-nav{flex:0 0 var(--side-nav-min-max-width);overflow-y:auto;background:var(--background);border-right:var(--border-width-1) solid var(--border)}
+.dpm-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--gap-vert-m);overflow-x:auto;padding:var(--pad-vert-24) 0}
+.dpm-page{flex:1;display:flex;flex-direction:column;min-height:0}
+.dpm-page>.sb-page-panel{flex:1;min-height:0;padding:0;gap:0}
+.dpm-page>.sb-page-panel>.sb-header-l,.dpm-page>.sb-page-panel>.sb-header-m{flex-shrink:0;max-width:none;width:100%;border-radius:var(--radius-8) var(--radius-8) 0 0}
+.dpm-panel-scroll{flex:1;min-height:0;overflow:auto;padding:var(--pad-vert-16) var(--pad-horiz-16)}
+.dpm-stack{display:flex;flex-direction:column;gap:var(--gap-vert-m)}.dpm-row{display:flex;align-items:center;gap:var(--gap-horiz-m);flex-wrap:wrap}.dpm-between{justify-content:space-between}.dpm-muted{color:var(--text-secondary)}
+.dpm-columns{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:var(--gap-horiz-lg);align-items:start}.dpm-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap-horiz-m)}
+.dpm-main .sb-card{width:100%;max-width:none}.dpm-main .sb-card-body{min-width:0}.dpm-main .sb-tf{width:100%;max-width:var(--text-field-max-width)}.dpm-main .sb-sel-pop{width:100%;max-width:var(--text-field-max-width)}.dpm-main .sb-sel{max-width:var(--text-field-max-width)}
+.dpm-choice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap-horiz-s)}.dpm-rule{border-top:var(--border-width-1) solid var(--border-soft);padding-top:var(--pad-vert-16)}
+.dpm-table{overflow:auto}.dpm-table .sb-table-wrap{display:flex;max-width:none}.dpm-table .sb-table{width:100%}.dpm-table .sb-trow,.dpm-table .sb-thead-row{display:flex;width:100%}
+.dpm-week{display:grid;grid-template-columns:120px repeat(7,minmax(125px,1fr));min-width:1000px;gap:var(--gap-horiz-xxs)}.dpm-week-cell{padding:var(--pad-vert-8) var(--pad-horiz-8);background:var(--background);min-height:140px;border:var(--border-width-1) solid var(--border-soft);border-radius:var(--radius-4);display:flex;flex-direction:column;gap:var(--gap-vert-s)}.dpm-week-head{min-height:auto;background:var(--surface-1)}.dpm-week-cell .sb-btn{white-space:normal;height:auto;min-height:var(--btn-rounded-max-height-s);text-align:left}.dpm-week-cell.conflict{border-color:var(--warning)}
+.dpm-test{display:flex;align-items:center;justify-content:space-between;gap:var(--gap-horiz-m);padding:var(--pad-vert-8) 0;border-bottom:var(--border-width-1) solid var(--border-soft)}
+.dpm-main h1,.dpm-main h2,.dpm-main p{margin:0}.dpm-main label{display:flex;flex-direction:column;gap:var(--gap-vert-s)}
+@media(max-width:1050px){.dpm-columns{grid-template-columns:1fr}.dpm-cards,.dpm-choice{grid-template-columns:1fr}}
+
+.dpm-overview-section{min-width:0}
+.dpm-overview-section+.dpm-overview-section{margin-top:var(--gap-vert-m)}
+.dpm-configurations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap-horiz-m)}
+@media(max-width:650px){.dpm-configurations{grid-template-columns:1fr}}
+
+/* Mini caps width at 68px for compact controls. Section actions need their
+   full label while retaining the DS Mini height, padding and typography. */
+.dpm-section-action.sb-btn-mini{max-width:none;flex-shrink:0}
+
+/* Application adaptation: allow Page to fit narrow viewport; tables retain
+   their own horizontal scrolling rather than widening the entire shell. */
+.dpm-page{min-width:0}
+.dpm-burger.sb-btn{display:none}
+.dpm-mobile-menu{justify-content:flex-start}
+.dpm-mobile-sheet{width:var(--side-nav-min-max-width);max-width:100%;max-height:calc(100dvh - var(--pad-vert-16)*2);overflow-y:auto;background:var(--background);border-radius:var(--radius-8)}
+.dpm-mobile-sheet>.sb-header-m{max-width:none}
+.dpm-main .sb-section-header{min-width:0}
+.dpm-main .sb-section-header-right{flex-shrink:0}
+@media(max-width:1024px){
+ .dpm-nav{display:none}.dpm-burger.sb-btn{display:inline-flex}
+ .dpm-main{padding:var(--pad-vert-16) 0}.dpm-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ .dpm-cards,.dpm-configurations,.dpm-columns{grid-template-columns:minmax(0,1fr)}
+ .dpm-test{align-items:flex-start;flex-wrap:wrap}
+ .dpm-page .sb-header-l{flex-wrap:wrap;height:auto;max-height:none}
+ .dpm-page .sb-header-l-left{min-width:0;flex:1}.dpm-page .sb-header-l-title{overflow-wrap:anywhere}
+ .dpm-section-action.sb-btn-mini{padding-inline:var(--pad-horiz-4)}
+}
+
+/* Inline SVG otherwise contributes a text baseline and descender space,
+   shifting the visible symbol above the Header's flex center. */
+.dpm-info-tooltip{flex-shrink:0;align-self:center}
+.dpm-info-trigger{display:inline-flex;align-items:center;justify-content:center;line-height:0;cursor:pointer}
+.dpm-info-trigger>svg{display:block;flex-shrink:0}
+.dpm-info-trigger:focus-visible{outline:var(--border-width-2) solid var(--primary);outline-offset:var(--border-width-2);border-radius:var(--radius-4)}
+
+.dpm-schedule-overlay>.sb-overlay-content{width:min(1100px,100%)}
+.dpm-schedule-dialog.sb-page{padding:0;min-width:0}
+.dpm-schedule-dialog>.sb-page-panel{max-height:calc(100dvh - var(--pad-vert-16)*2);padding:0;gap:0}
+.dpm-schedule-dialog .sb-header-m{flex-shrink:0;min-width:0;border-radius:var(--radius-8) var(--radius-8) 0 0}
+.dpm-schedule-body{min-height:0;overflow:auto;padding:var(--pad-vert-16) var(--pad-horiz-16)}
+
+.dpm-details-overlay{justify-content:flex-end}
+.dpm-details-overlay>.sb-overlay-content{width:min(560px,100%)}
+.dpm-detail-panel.sb-side-panel{width:100%;min-width:0;max-width:none;min-height:0;height:calc(100dvh - var(--pad-vert-16)*2);max-height:calc(100dvh - var(--pad-vert-16)*2)}
+.dpm-run-overlay>.sb-overlay-content{width:min(833px,100%)}
+/* Stable dialog frame across configuration modes and review; only its body scrolls. */
+.dpm-run-dialog.sb-fieldset{height:min(var(--fieldset-max-height),calc(100dvh - var(--pad-vert-16)*2));min-height:0;min-width:0;max-height:calc(100dvh - var(--pad-vert-16)*2)}
+.dpm-run-dialog .sb-sel-pop{width:100%;max-width:var(--text-field-max-width)}
+.dpm-run-dialog .sb-body-m{margin:0}
+.dpm-detail-panel .dpm-table,.dpm-run-dialog .dpm-table{max-width:100%}
+
+.dpm-schedule-subnav{flex-shrink:0;min-width:0}
+.dpm-schedule-subnav>.sb-sub-nav{min-width:0;width:100%;overflow-x:auto}
+
+/* Form notes must remain readable in narrow cards and dialogs. */
+.dpm-schedule-dialog .sb-notif-bar,.dpm-detail-panel .sb-notif-bar,.dpm-main .sb-notif-bar,.dpm-run-dialog .sb-notif-bar{min-width:0;height:auto;min-height:28px}
+.dpm-schedule-dialog .sb-notif-bar-text,.dpm-detail-panel .sb-notif-bar-text,.dpm-main .sb-notif-bar-text,.dpm-run-dialog .sb-notif-bar-text{white-space:normal;overflow:visible;overflow-wrap:anywhere}
+
+/* Search belongs to the section header, independent of any Card. */
+.dpm-data-section{min-width:0}
+.dpm-search-section{min-width:0}
+.dpm-search-section .sb-header-m{gap:var(--gap-horiz-m);flex-wrap:wrap;height:auto;max-height:none}
+.dpm-search-section .sb-header-m-left{flex:1 1 auto}
+.dpm-search-section .sb-header-m-right{min-width:0;max-width:100%;flex:0 1 320px}
+.dpm-search-section .sb-search{width:100%;min-width:0;max-width:100%}
+
+.dpm-framed-section{border:var(--border-width-2) solid var(--border-soft);border-radius:var(--radius-8);padding:var(--pad-vert-16) var(--pad-horiz-16);min-width:0;box-sizing:border-box}
+
+.dpm-recurring-grid{grid-template-columns:repeat(auto-fill,minmax(var(--sb-grid-min),1fr))}

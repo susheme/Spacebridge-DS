@@ -2,10 +2,10 @@
 
 > Spacebridge DS Cards — 5 типов закоммичены (aa2d028, 01.09.2026), статус Incomplete; механика слотов, гочи, хвосты
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-09-15), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
 **Факты из кода:**
 - Файлы: `js/components/cards.js` (663 строк) + `css/components/cards.css` (241 строк)
-- Load order: 50/53 в `index.html`
+- Load order: 51/54 в `index.html`
 - Deps: `buttons`, `badge`, `status`, `counters`, `avatar`, `checkbox`, `tags`, `list`, `popover`, `context-menu`, `action-bar`, `grid-system`, `placeholders` (см. `js/_index.js`)
 - Используют его: `side-panel`
 - Public API: `sbMkCard`, `sbMkCardHeader`
@@ -34,3 +34,5 @@ Cards закоммичены 01.09.2026 (aa2d028), NAV-статус Incomplete. 
 *Перенесено из памяти агента 07.09.2026, дословно.*
 
 **После миграции памяти:** `972c5d2` — добавлены Notification Card, bordered-вариант и слот `is-alert`; догфуд в Side Panel.
+
+Card Header не наследует разделитель Headers L/M/S/XS. У Stat и Alert верхний отступ контента равен 0; расстояние от заголовка обеспечивает нижний padding Card Header.

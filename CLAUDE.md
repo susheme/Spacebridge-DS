@@ -234,3 +234,9 @@ Node в системе нет; раннер живёт на JavaScriptCore, ко
 - Никакого `import`/`export`.
 - Все глобалы доступны между `<script>` тегами через общий scope.
 - Load order управляется порядком `<script>` тегов в `index.html`. Порядок компонентов описан в `js/_index.js`.
+
+## Theme switching standard
+
+Projects using Spacebridge DS must reuse the DS theme control: `sbMkButton` with `id="themeBtn"`, sun-line in light mode and moon-fill in dark mode; invoke the shared `toggleTheme()` from `js/core.js`. Load `css/layout.css` for its icon animation/color rules and `css/reset.css` for `theme-switching`. Do not replace this with a plain data-theme toggle or rerender the page during the animation.
+
+The sun inherits the Button primary color; the dark-mode moon uses `--warning`. Outgoing animation: 200ms, rotation ±180°, scale 1→0.4, fade out. Incoming: 350ms, reverse rotation/scale with the DS easing. Theme changes between the phases; transitions are temporarily suppressed to prevent flashing. Persist/recover `sb-theme` before first paint. Keep one themeBtn per page and an accessible button label. Verify both directions, colors, animation phases and draft/scroll preservation.

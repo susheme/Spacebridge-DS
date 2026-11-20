@@ -1,0 +1,74 @@
+/* --- [SYNC:fieldsets] Fieldsets — One Line View --- */
+.sb-fieldset {
+  display: inline-flex;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--fieldset-max-height);
+  min-width: var(--fieldset-min-width);
+  max-width: var(--fieldset-max-width);
+  min-height: var(--fieldset-min-height);
+  max-height: var(--fieldset-max-height);
+  padding: var(--pad-vert-0) var(--pad-horiz-16) var(--pad-vert-16);
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-vert-m);
+  border-radius: var(--radius-16);
+  background: var(--background);
+  box-shadow: 0 10px 20px 0 var(--shadow-overlay);
+}
+.sb-fieldset:has(> .sb-action-bar) { padding-bottom: var(--pad-vert-0); }
+.sb-fieldset > .sb-header-l,
+.sb-fieldset > .sb-action-bar {
+  flex-shrink: 0;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+}
+.sb-fieldset > .sb-header-l { padding-inline: var(--pad-horiz-0); }
+.sb-fieldset-body {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+/* Section layout responds to the form width, including inside an overlay. */
+.sb-fieldset-body { container-type: inline-size; }
+.sb-fieldset-sections { display: flex; flex-direction: column; gap: var(--gap-vert-m); }
+.sb-fieldset-section { display: flex; flex-direction: column; align-items: stretch; gap: var(--gap-horiz-m); padding: 0; }
+.sb-fieldset-section-heading { min-width: 0; }
+.sb-fieldset-section-heading > .sb-section-header { min-width: 0; max-width: none; }
+.sb-fieldset-description { display: block; padding: var(--pad-vert-8) var(--pad-horiz-8) 0; color: var(--text-secondary); }
+.sb-fieldset-section-content {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gap-horiz-m);
+  min-width: 0;
+  padding: var(--pad-vert-16) var(--pad-horiz-16);
+  border: var(--border-width-2) solid var(--border-soft);
+  border-radius: var(--radius-8);
+}
+.sb-fieldset-section-content > * { width: 100%; min-width: 0; }
+.sb-fieldset-section-content .sb-field { min-width: 0; max-width: var(--text-field-max-width); }
+.sb-fieldset-section-content .sb-tf, .sb-fieldset-section-content .sb-sel { width: 100%; max-width: var(--text-field-max-width); }
+.sb-fieldset-two-line .sb-fieldset-section { flex-direction: row; align-items: flex-start; }
+.sb-fieldset-two-line .sb-fieldset-section-heading { flex: 1 1 268px; }
+.sb-fieldset-two-line .sb-fieldset-section-content { width: 516px; flex: 2 1 516px; }
+@container (max-width: 640px) {
+  .sb-fieldset-two-line .sb-fieldset-section { flex-direction: column; align-items: stretch; }
+  .sb-fieldset-two-line .sb-fieldset-section-heading,
+  .sb-fieldset-two-line .sb-fieldset-section-content { flex: none; width: 100%; }
+}
+/* Horizontal field labels share the row evenly with the control. */
+.sb-fieldset-section-content .sb-field.two-row { max-width: none; align-items: center; }
+.sb-fieldset-section-content .sb-field.two-row > .sb-field-left { flex: 1; width: auto; min-width: 0; padding-top: 0; }
+.sb-fieldset-section-content .sb-field.two-row > .sb-field-right { flex: 1; }
+@container (max-width: 360px) {
+  .sb-fieldset-section-content .sb-field.two-row { flex-direction: column; align-items: stretch; }
+  .sb-fieldset-section-content .sb-field.two-row > .sb-field-left,
+  .sb-fieldset-section-content .sb-field.two-row > .sb-field-right { flex: none; width: 100%; }
+}
+/* --- [/SYNC:fieldsets] --- */

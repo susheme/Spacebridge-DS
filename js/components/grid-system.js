@@ -108,7 +108,24 @@ window.COMP_CSS['grid-system'] = `/* ── Flex ──────────�
 }
 /* Текстовый предел: на пяти тысячах пикселей строка нечитаема — глаз теряет
    начало следующей. Для статей, настроек, документации. */
-.sb-page.width-text { max-width: var(--content-max-width-text); }`;
+.sb-page.width-text { max-width: var(--content-max-width-text); }
+
+/* Панель: плоскость --background под контент экрана, поле страницы остаётся
+   --surface-1. Для форменных экранов — настройки, таблицы, формы. Вариант,
+   а не дефолт: экрану из карточек панель вредит — карточка и панель одного
+   цвета, граница между ними пропадает. */
+.sb-page-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-vert-m);
+  min-width: 0;
+  box-sizing: border-box;
+  padding: var(--pad-vert-16) var(--pad-horiz-16);
+  border-radius: var(--radius-8);
+  background: var(--background);
+  /* Shadow-S — как у Cards. */
+  box-shadow: 0 2px 8px 0 var(--shadow-overlay);
+}`;
 
 // --- GRID SYSTEM ---
 (() => {
@@ -225,10 +242,13 @@ window.COMP_CSS['grid-system'] = `/* ── Flex ──────────�
   }
 
   /**
-   * sbMkPage({ content, width, cls, attrs })
+   * sbMkPage({ content, width, panel, cls, attrs })
    *
    *   width — 'default' (тянется до --screens-max-screen-width, дальше
    *           центрируется) | 'text' (до --content-max-width-text)
+   *   panel — контент кладётся на панель (--background, radius-8, Shadow-S)
+   *           поверх поля страницы. Для форменных экранов; экранам из
+   *           карточек не нужна — см. комментарий в CSS
    *
    * Боковые поля — --page-gutter, он же меняется по режимам сам.
    */
@@ -237,7 +257,10 @@ window.COMP_CSS['grid-system'] = `/* ── Flex ──────────�
     var cls = 'sb-page';
     if (s.width === 'text') cls += ' width-text';
     if (s.cls) cls += ' ' + s.cls;
-    return '<div class="' + cls + '"' + (s.attrs || '') + '>' + (s.content || '') + '</div>';
+    var inner = s.panel
+      ? '<div class="sb-page-panel">' + (s.content || '') + '</div>'
+      : (s.content || '');
+    return '<div class="' + cls + '"' + (s.attrs || '') + '>' + inner + '</div>';
   }
 
   window.sbMkFlex = mkFlex;
@@ -269,7 +292,7 @@ window.COMP_CSS['grid-system'] = `/* ── Flex ──────────�
       + '<ul><li><code>sbMkFlex({ dir, gap, align, justify, wrap, full, width, maxWidth, items | content })</code>;</li>'
       + '<li><code>sbMkFlexItem({ content, grow, shrink, basis })</code>;</li>'
       + '<li><code>sbMkGrid({ min, gap, items | content })</code> — min: <code>card</code> (280) / <code>tile</code> (96) / своё значение;</li>'
-      + '<li><code>sbMkPage({ content, width })</code> — width: <code>default</code> / <code>text</code>.</li></ul>'
+      + '<li><code>sbMkPage({ content, width, panel })</code> — width: <code>default</code> / <code>text</code>; <code>panel</code> puts content on a --background surface.</li></ul>'
       + '<b>Alignment:</b>'
       + '<ul><li><code>stretch</code> only stretches children whose height is not set. Components in this system usually fix theirs — a Button is 40px, a Search field is 32px — so nothing stretches and the shorter one simply sits at the top of the row;</li>'
       + '<li>for a row of differently sized controls use <code>center</code>. That is what the Tool Bar does.</li></ul>'
@@ -281,7 +304,7 @@ window.COMP_CSS['grid-system'] = `/* ── Flex ──────────�
       + '<ul><li><code>sbMkFlex({ dir, gap, align, justify, wrap, full, width, maxWidth, items | content })</code>;</li>'
       + '<li><code>sbMkFlexItem({ content, grow, shrink, basis })</code>;</li>'
       + '<li><code>sbMkGrid({ min, gap, items | content })</code> — min: <code>card</code> (280) / <code>tile</code> (96) / своё значение;</li>'
-      + '<li><code>sbMkPage({ content, width })</code> — width: <code>default</code> / <code>text</code>.</li></ul>'
+      + '<li><code>sbMkPage({ content, width, panel })</code> — width: <code>default</code> / <code>text</code>; <code>panel</code> кладёт контент на плоскость --background.</li></ul>'
       + '<b>Выравнивание:</b>'
       + '<ul><li><code>stretch</code> растягивает только тех детей, у кого высота не задана. У компонентов системы она обычно фиксирована — кнопка 40px, поле поиска 32px — поэтому растягивать нечего, и более низкий элемент просто встаёт по верху ряда;</li>'
       + '<li>для ряда из разных по высоте контролов берите <code>center</code>. Так делает Tool Bar.</li></ul>'
@@ -448,6 +471,24 @@ window.COMP_CSS['grid-system'] = `/* ── Flex ──────────�
         })(),
         html: `<!-- sbMkPage({ content })                 — до 5000, дальше по центру\n`
           + `     sbMkPage({ width: 'text', content })   — читаемая ширина текста -->`,
+        css: COMP_CSS['grid-system'],
+      },
+      {
+        title: sbT('Page — panel', 'Page — панель'),
+        desc: sbT(
+          'Panel puts the content on a --background surface with radius 8 and Shadow-S; the page field stays --surface-1. Made for form-like screens: settings, tables, forms. A screen built of cards takes Page without the panel — a card and the panel share the colour, and the boundary between them disappears.',
+          'Panel кладёт контент на плоскость --background с радиусом 8 и Shadow-S; поле страницы остаётся --surface-1. Вариант для форменных экранов: настройки, таблицы, формы. Экран из карточек берёт Page без панели — карточка и панель одного цвета, граница между ними пропадает.'
+        ),
+        preview: (function () {
+          var content = mkFlex({ dir: 'col', gap: 'm', full: true, items: [
+            cell(sbT('section', 'секция')),
+            cell(sbT('form', 'форма'), 'tall'),
+          ] });
+          return '<div class="sb-gs-field">'
+            + mkPage({ panel: true, content: content })
+            + '</div>';
+        })(),
+        html: `<!-- sbMkPage({ panel: true, content }) -->`,
         css: COMP_CSS['grid-system'],
       },
     ],

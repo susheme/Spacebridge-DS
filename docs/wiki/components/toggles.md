@@ -2,10 +2,10 @@
 
 > Toggles — скелет; заметки заполняются по ходу работы.
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-09-15), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
 **Факты из кода:**
 - Файлы: `js/components/toggles.js` (159 строк) + `css/components/toggles.css` (82 строк)
-- Load order: 8/53 в `index.html`
+- Load order: 8/54 в `index.html`
 - Deps: нет (см. `js/_index.js`)
 - Используют его: `separators`, `file-uploader`, `list`, `property-list`, `table`
 - Public API: `sbMkToggle`

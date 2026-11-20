@@ -2,10 +2,10 @@
 
 # Nav Bar — что это и зачем
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-09-15), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
 **Факты из кода:**
 - Файлы: `js/components/nav-bar.js` (1203 строк) + `css/components/nav-bar.css` (321 строк)
-- Load order: 47/53 в `index.html`
+- Load order: 48/54 в `index.html`
 - Deps: `buttons`, `avatar`, `search-bar`, `kbd`, `context-menu`, `overlay`, `counters` (см. `js/_index.js`)
 - Используют его: никто
 - Public API: `sbSelectNavBtn`, `sbNavBarDropdownOpen`, `sbNavBarDropdownClose`, `sbNavBarDropdownBridge`, `sbNavBarDropdownClick`, `sbNavBarOpenSearch`, `sbNavBarCloseSearch`, `sbMkNavBar`, `sbMkNavBtn`, `sbWireNavBarFloating`, `sbWireNavBarSmartCollapse`, `sbMkLangSwitcher`, `sbNavBarLangOpen`, `sbNavBarLangClose`, `sbNavBarLangBridge`, `sbNavBarLangPick`
@@ -243,3 +243,9 @@ Nav Bar регистрируется с `noToc: true` — потому что pl
 
 ---
 *Перенесено из памяти агента 07.09.2026, дословно.*
+
+## Theme switching standard
+
+Projects using Spacebridge DS must reuse the DS theme control: `sbMkButton` with `id="themeBtn"`, sun-line in light mode and moon-fill in dark mode; invoke the shared `toggleTheme()` from `js/core.js`. Load `css/layout.css` for its icon animation/color rules and `css/reset.css` for `theme-switching`. Do not replace this with a plain data-theme toggle or rerender the page during the animation.
+
+The sun inherits the Button primary color; the dark-mode moon uses `--warning`. Outgoing animation: 200ms, rotation ±180°, scale 1→0.4, fade out. Incoming: 350ms, reverse rotation/scale with the DS easing. Theme changes between the phases; transitions are temporarily suppressed to prevent flashing. Persist/recover `sb-theme` before first paint. Keep one themeBtn per page and an accessible button label. Verify both directions, colors, animation phases and draft/scroll preservation.

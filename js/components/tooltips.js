@@ -121,7 +121,22 @@ window.COMP_CSS.tooltips = `.sb-tooltip-wrap {
   left: calc(100% - 16px);
   top: 50%;
   transform: translateY(-50%) rotate(-90deg);
-}`;
+}
+/* Top-layer tooltip: fixed coordinates are measured from its trigger.
+   Reset native popover defaults and the placement transforms above. */
+.sb-tooltip-wrap > .sb-tooltip[data-floating] {
+  position: fixed;
+  overflow: visible;
+  inset: auto;
+  margin: 0;
+  border: none;
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+  max-width: min(192px, calc(100vw - 16px));
+}
+.sb-tooltip-wrap.is-managed > .sb-tooltip:not([data-floating]) { opacity: 0; visibility: hidden; }`;
 
 // --- TOOLTIPS ---
 (() => {
@@ -154,20 +169,71 @@ window.COMP_CSS.tooltips = `.sb-tooltip-wrap {
   }
   window.sbMkTooltip = mkTooltip;
 
-  // Клик-вариант: toggle .is-open; открытие одного закрывает остальные.
-  window.sbTipToggle = function(wrap, e) {
-    if (e) e.stopPropagation();
-    const open = wrap.classList.contains('is-open');
-    document.querySelectorAll('.sb-tooltip-wrap.is-open').forEach(w => w.classList.remove('is-open'));
-    if (!open) wrap.classList.add('is-open');
-  };
-  // Клик мимо — закрыть все открытые. Биндимся один раз глобально.
-  if (!window.__sbTipDocBound) {
-    window.__sbTipDocBound = true;
-    document.addEventListener('click', () => {
-      document.querySelectorAll('.sb-tooltip-wrap.is-open').forEach(w => w.classList.remove('is-open'));
-    });
+  // Native popover puts the tooltip in the browser top layer, outside
+  // ancestor clipping and stacking contexts without moving its DOM anchor.
+  let active = null, pending = null;
+  function positionTip() {
+    if (!active) return;
+    const {wrap, tip}=active;
+    if (!wrap.isConnected) { closeTip(); return; }
+    const r=wrap.getBoundingClientRect(), w=tip.offsetWidth, h=tip.offsetHeight;
+    const vw=document.documentElement.clientWidth, vh=document.documentElement.clientHeight;
+    let side=active.side;
+    if(side==='bottom' && r.bottom+17+h>vh-8 && r.top>h+25) side='top';
+    if(side==='top' && r.top<h+25 && vh-r.bottom>h+25) side='bottom';
+    if(side==='right' && r.right+17+w>vw-8) side='left';
+    if(side==='left' && r.left<w+25) side='right';
+    wrap.dataset.tipPos=side;
+    let x=(r.left+r.right-w)/2, y=(r.top+r.bottom-h)/2;
+    if(side==='bottom') y=r.bottom+17;
+    if(side==='top') y=r.top-h-17;
+    if(side==='right') x=r.right+17;
+    if(side==='left') x=r.left-w-17;
+    x=Math.max(8,Math.min(x,vw-w-8)); y=Math.max(8,Math.min(y,vh-h-8));
+    tip.style.left=x+'px';tip.style.top=y+'px';
+    const tail=tip.querySelector('.sb-tooltip-tail');
+    if(tail && (side==='top'||side==='bottom')) tail.style.left=Math.max(22,Math.min(w-22,(r.left+r.right)/2-x))+'px';
+    else if(tail) tail.style.top=Math.max(22,Math.min(h-22,(r.top+r.bottom)/2-y))+'px';
   }
+  function closeTip() {
+    clearTimeout(pending);pending=null;
+    if(!active)return;
+    const {wrap,tip,side}=active;active=null;
+    if(tip.matches(':popover-open'))tip.hidePopover();
+    tip.removeAttribute('popover');tip.removeAttribute('data-floating');tip.removeAttribute('style');
+    const tail=tip.querySelector('.sb-tooltip-tail');if(tail)tail.removeAttribute('style');
+    wrap.dataset.tipPos=side;wrap.classList.remove('is-open');
+  }
+  function openTip(wrap) {
+    closeTip();
+    const tip=wrap.querySelector('.sb-tooltip');if(!tip)return;
+    // CSS hover remains the fallback for browsers without Popover API.
+    if(typeof tip.showPopover!=='function'){wrap.classList.add('is-open');return;}
+    wrap.classList.add('is-managed');
+    active={wrap,tip,side:wrap.dataset.tipPos||'top'};
+    tip.setAttribute('popover','manual');tip.setAttribute('data-floating','');
+    tip.showPopover();positionTip();
+  }
+  window.sbTipToggle=function(wrap,e){if(e)e.stopPropagation();if(active&&active.wrap===wrap)closeTip();else openTip(wrap);};
+  function enter(e) {
+    const wrap=e.target.closest && e.target.closest('.sb-tooltip-wrap:not(.click)');
+    if(!wrap || (e.relatedTarget && wrap.contains(e.relatedTarget)))return;
+    clearTimeout(pending);pending=setTimeout(()=>openTip(wrap),200);
+  }
+  function leave(e) {
+    const wrap=e.target.closest && e.target.closest('.sb-tooltip-wrap:not(.click)');
+    if(!wrap || (e.relatedTarget && wrap.contains(e.relatedTarget)))return;
+    if(wrap.matches(':hover') || wrap.contains(document.activeElement))return;
+    closeTip();
+  }
+  document.addEventListener('pointerover',enter);
+  document.addEventListener('focusin',enter);
+  document.addEventListener('pointerout',leave);
+  document.addEventListener('focusout',leave);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTip();});
+  document.addEventListener('click',()=>{if(active&&active.wrap.classList.contains('click'))closeTip();});
+  document.addEventListener('scroll',positionTip,true);
+  window.addEventListener('resize',positionTip);
 
   // Demo-триггер: «Sit Status ●» как в футере (реюз .sb-status-dot из status.css).
   function demoTrigger() {

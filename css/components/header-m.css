@@ -14,7 +14,7 @@
   /* Enables @container queries below — Header M reacts to its own width. */
   container-type: inline-size;
 }
-/* divider — опциональный нижний бордер (separator). Toggled через sbMkHeaderM({divider:true}). */
+/* Нижний разделитель включён по умолчанию в sbMkHeaderM. */
 .sb-header-m.has-divider { border-bottom: var(--border-width-1) solid var(--border-soft); }
 
 .sb-header-m-left,

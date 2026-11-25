@@ -66,6 +66,11 @@ window.COMP_CSS.selector = `.sb-sel {
    держит открытый вид: рамка primary и развёрнутый шеврон. */
 .sb-sel-pop.is-open .sb-sel { background: var(--background); border-color: var(--primary); }
 .sb-sel-pop.is-open .sb-chevron { transform: rotate(180deg); }
+/* Popover matchWidth supplies the anchor width as inline min-width.
+   A zero preferred width prevents option text from widening that measure. */
+.sb-popover.sb-sel-panel { width: 0; }
+.sb-sel-panel > .sb-ctx-card { display: flex; width: 100%; min-width: 0; box-sizing: border-box; }
+.sb-sel-panel .sb-ctx-cell { min-width: 0; }
 `;
 
 // --- SELECTORS ---

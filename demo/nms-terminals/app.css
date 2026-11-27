@@ -1,0 +1,250 @@
+/* Host layout only. Component surfaces, typography and control states come from DS. */
+body{margin:0;height:100dvh;overflow:hidden;background:var(--surface-1);color:var(--text-primary)}
+#nms{height:100%;display:flex;flex-direction:column}
+.nms-top{flex:none;padding:var(--pad-vert-16) var(--pad-horiz-16) 0}
+.nms-top .sb-nav-bar.floating{margin:0;width:100%;max-width:none}
+.nms-brand{color:var(--primary)}
+.nms-layout{display:flex;flex:1;min-height:0;gap:var(--gap-horiz-m);padding:var(--pad-vert-16) var(--pad-horiz-16)}
+.nms-groups{flex:0 0 256px;min-height:0}
+.nms-main{flex:1;min-width:0;min-height:0}
+.nms-page{height:100%;padding:0;min-width:0;max-width:none}
+.nms-page>.sb-page-panel{height:100%;padding:0;gap:0;overflow:hidden}
+.nms-page>.sb-page-panel>.sb-header-l{flex:none;max-width:none;min-width:0}
+.nms-page .sb-header-l-left{max-width:none}
+.nms-page .sb-header-l-right{max-width:none}
+.nms-header-search{width:220px;min-width:0}
+.nms-header-search .sb-search{width:100%;min-width:0}
+.nms-count{white-space:nowrap;color:var(--text-secondary)}
+.nms-groups .sb-side-nav{width:100%;height:100%;min-width:0;max-width:none}
+.nms-groups .sb-header-m{min-width:0;max-width:none}
+.nms-groups .sb-side-nav-toolbar .sb-search{width:100%;min-width:0}
+.nms-scroll{flex:1;min-height:0;overflow:auto;padding:var(--pad-vert-16) var(--pad-horiz-16)}
+.nms-scroll>.sb-notif-bar{margin-bottom:var(--gap-vert-m)}
+.nms-table{min-width:0;overflow-x:auto}
+.nms-table .sb-table{width:100%;max-width:none}
+.nms-table .sb-trow,.nms-table .sb-thead-row{width:100%}
+.nms-name{display:flex;align-items:center;gap:var(--gap-horiz-s);min-width:0}
+.nms-name .sb-sub{color:var(--text-secondary)}
+.nms-table .sb-btn-text{min-width:0;padding-left:0;padding-right:0}
+.nms-table .sb-th:first-child .sb-th-sort,.nms-table .sb-th:last-child .sb-th-sort{display:none}
+.nms-footer{flex:none;padding:0 var(--pad-horiz-16)}
+.nms-footer .sb-table-footer{padding:var(--pad-vert-16) 0}
+.nms-footer .sb-table-footer{width:100%;max-width:none}
+.nms-footer .sb-sel-pop{width:80px;min-width:0}
+.nms-footer .sb-sel{min-width:0}
+.nms-info{flex:none}
+.nms-info .sb-info-footer{width:100%;max-width:none}
+.nms-page .sb-sub-nav{flex:none;min-width:0;padding:0 var(--pad-horiz-16)}
+.nms-sub-actions{padding:var(--pad-vert-8) 0}
+.nms-page .sb-sub-nav-slot-right{align-self:center}
+.nms-menu,.nms-groups-trigger,.nms-more,.nms-mobile-search{display:none}
+.nms-stack{display:flex;flex-direction:column;gap:var(--gap-vert-m)}
+.nms-dialog{width:640px;max-width:calc(100vw - 32px);height:min(640px,calc(100dvh - 32px));min-height:0;min-width:0}
+.nms-dialog>.sb-header-m{max-width:none;min-width:0}
+.nms-dialog .sb-fieldset-body{min-height:0;overflow:auto}
+.nms-dialog .sb-fieldset-body .sb-side-nav{width:100%;max-width:none;min-width:0}
+.nms-dialog .sb-tf,.nms-dialog .sb-sel-pop{width:100%;max-width:var(--text-field-max-width)}
+.nms-dialog .sb-prop-cell{min-width:0}
+.nms-dialog .sb-prop-cell-value{overflow-wrap:anywhere}
+.nms-form{max-width:var(--text-field-max-width)}
+.nms-empty{display:flex;flex-direction:column;align-items:center;gap:var(--gap-vert-m);padding:var(--pad-vert-40) var(--pad-horiz-16);text-align:center}
+.nms-record{padding:var(--pad-vert-16) 0;border-bottom:var(--border-width-1) solid var(--border-soft)}
+.nms-record-head{flex-wrap:nowrap;margin-bottom:var(--gap-vert-s)}
+.nms-record-head>.sb-popover-wrap{margin-left:auto}
+.nms-record-head>.sb-btn{padding:0;min-width:0}
+.nms-record .sb-prop-cell{min-width:0;padding-left:0;padding-right:0}
+.nms-record .sb-prop-cell-value{color:var(--text-tertiary);overflow-wrap:anywhere}
+.nms-record .sb-prop-cell-label{flex:0 0 100px}
+@media(max-width:1279px){.nms-header-action{display:none}.nms-more{display:inline-flex}}
+@media(max-width:1199px){
+ .nms-groups{display:none}.nms-groups-trigger{display:inline-flex}
+ .nms-page .sb-sub-nav.has-slots{display:flex;flex-direction:row;justify-content:space-between;align-items:center;max-height:none}
+ .nms-page .sb-sub-nav-slot-left{padding-top:0;align-self:stretch}
+}
+@media(max-width:1100px){.nms-menu{display:inline-flex}}
+@media(max-width:700px){
+ .nms-header-search{display:none}.nms-mobile-search{display:block;padding:var(--pad-vert-16) var(--pad-horiz-16)}
+ .nms-mobile-search .sb-search{width:100%;min-width:0}
+ .nms-page .sb-header-l-right{gap:var(--gap-horiz-s)}
+
+ .nms-page .sb-sub-nav.has-slots{flex-wrap:wrap;justify-content:flex-start}
+ .nms-page .sb-sub-nav-slot-right{width:100%}
+ .nms-sub-actions{justify-content:flex-end}
+ .nms-page .sb-segment-menu{min-width:0;width:100%}
+ .nms-page .sb-sub-nav-slot-left{width:100%}
+
+ .nms-info{display:none}
+
+ .nms-layout{padding-top:var(--pad-vert-16);padding-bottom:var(--pad-vert-16)}
+ .nms-footer .sb-table-footer{flex-wrap:wrap;gap:var(--gap-horiz-s)}
+}
+
+.nms-page .sb-sub-nav-slot-center:empty{display:none}
+.nms-page .sb-sub-nav.has-slots{grid-template-columns:minmax(0,1fr) auto}
+@media(max-width:700px){
+ .nms-page .sb-sub-nav.has-slots{gap:0}
+  .nms-sub-actions{gap:var(--gap-horiz-s)}
+}
+
+
+
+.nms-logo{display:block;width:200px;height:16px;object-fit:contain}
+.nms-product-caption{color:var(--text-secondary)}
+.nms-page .sb-header-l-title{display:flex;align-items:center;gap:var(--gap-horiz-m);flex-wrap:wrap}
+.nms-page .sb-header-l-left{max-height:none}
+.nms-page .sb-sub-nav-slot-left{align-items:flex-end}
+/* Keep the opaque tab surfaces above the separator; only the indicator overlaps it. */
+.nms-page .sb-segment-menu-indicator{bottom:calc(-1 * var(--border-width-1))}
+@media(max-width:700px){
+ .nms-page .sb-header-l-title{flex-direction:column;align-items:flex-start;gap:var(--gap-vert-s)}
+ .nms-page .sb-sub-nav-slot-right{order:-1}
+}
+
+/* Uniform 16px shell insets; control-internal spacing remains native DS. */
+.nms-top .sb-nav-bar-left{padding-left:var(--pad-horiz-16)}
+.nms-top .sb-nav-bar-right{padding-right:var(--pad-horiz-16)}
+.nms-groups .sb-side-nav-toolbar{padding:var(--pad-vert-16) var(--pad-horiz-16)}
+.nms-count{text-transform:none}
+/* Hide the slot as well as its responsive control, avoiding phantom flex gaps. */
+@media(min-width:1101px){.nms-top .sb-nav-bar-button{display:none}}
+@media(min-width:1280px){.nms-page .sb-header-l-right>.sb-popover-wrap:has(.nms-more){display:none}}
+
+/* Group actions are not part of this demo; retain native folder/tree structure. */
+.nms-groups .sb-side-nav-row-actions,.nms-dialog .sb-side-nav-row-actions{display:none}
+
+.nms-qos-table .sb-table{min-width:980px}
+.nms-rt{display:inline-flex;align-items:center;vertical-align:middle}
+.nms-rt svg{display:block}
+
+.nms-qos-value{text-transform:none}
+.nms-qos-list .sb-prop-cell-label{flex-basis:128px}
+
+.nms-unavailable{color:var(--text-secondary)}
+
+.nms-clickable-title{color:var(--primary);cursor:pointer;white-space:nowrap}
+.nms-clickable-title:focus-visible{outline:var(--border-width-2) solid var(--primary);outline-offset:2px}
+
+/* Full-page form: native Fieldset surface, Header L and fixed Action Bar. */
+.nms-editor{height:100%;max-height:none;min-height:0;min-width:0;max-width:none;gap:0}
+/* Keep spacing inside the scroll area so content clips at the Header separator. */
+.nms-editor>.sb-fieldset-body{padding:0;scrollbar-gutter:auto}
+.nms-editor>.sb-fieldset-body>.nms-stack{padding-block:var(--pad-vert-16)}
+.nms-editor .sb-header-l-left{max-width:none;max-height:none;min-width:0}
+.nms-editor .sb-header-l-title{display:flex;align-items:center;flex-wrap:wrap;gap:var(--gap-horiz-m)}
+.nms-editor .sb-header-l-right:empty{display:none}
+.nms-editor .sb-header-l{max-height:none}
+.nms-editor .sb-field,.nms-editor .sb-field-right,.nms-editor .sb-sel-pop{min-width:0;width:100%}
+.nms-editor .sb-fieldset-section-content>.sb-grid{width:100%}
+.nms-editor .sb-toggle-wrap{align-self:center}
+.nms-editor .sb-action-bar{padding-inline:0}
+.nms-edit-tabs{overflow-x:auto;flex:none}
+.nms-edit-tabs .sb-sub-nav{padding-inline:0;display:flex;align-items:flex-end;justify-content:flex-start;min-height:48px;max-height:none;gap:0}
+.nms-edit-tabs .sb-sub-nav-slot-left{padding-top:0;align-items:flex-end}
+.nms-edit-tabs .sb-sub-nav-slot-center,.nms-edit-tabs .sb-sub-nav-slot-right{display:none}
+.nms-edit-tabs .sb-segment-menu-indicator{bottom:calc(-1 * var(--border-width-1))}
+.nms-editor [data-edit-units]{width:128px;flex:none}
+.nms-editor [data-edit-units] .sb-sel-pop{width:100%}
+.nms-editor .sb-field-label{text-transform:none}
+@media(max-width:700px){
+ .nms-editor .sb-header-l-title{flex-direction:column;align-items:flex-start;gap:var(--gap-vert-s)}
+ .nms-editor .sb-fieldset-body .sb-grid{--sb-grid-min:min(240px,100%)}
+ .nms-editor .sb-action-bar{flex-wrap:wrap}
+}
+.nms-editor .sb-header-l-title[tabindex="-1"]:focus{outline:none}
+.nms-editor .nms-address-fields{grid-template-columns:minmax(0,1fr) 72px;gap:var(--gap-horiz-s);align-items:start}
+.nms-editor .nms-network-controls,.nms-editor .nms-network-addresses{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),300px));align-items:start;justify-content:start}
+.nms-control-toggle{display:flex;align-items:center;align-self:end;min-height:32px}
+.nms-mac-field .sb-tf-title{display:inline-flex;align-items:center;gap:var(--gap-horiz-xs)}
+.nms-mac-field .sb-tf-title .sb-btn{pointer-events:auto;flex-shrink:0}
+.nms-mac-field .sb-tf-clear{display:none!important}
+.nms-editor .nms-address-fields .sb-tf{min-width:0}
+
+.nms-rule-table{width:100%;min-width:0;overflow-x:auto}
+.nms-rule-table .sb-table{min-width:1000px}
+
+.nms-rule-table .sb-table{width:100%;max-width:none}
+.nms-rule-add{width:auto;max-width:none;flex-shrink:0}
+
+.nms-over-capacity{color:var(--error)}
+.nms-editor .sb-tf-title{text-transform:none}
+.nms-editor .sb-fieldset-section-content>.sb-field:has(.sb-ta){max-width:none}
+.nms-editor .sb-ta{width:100%;max-width:none}
+
+[data-rules="qosRules"] .sb-table{min-width:1348px}
+[data-rules="qosRules"] .sb-th .sb-caption{white-space:normal}
+[data-rules="qosRules"] .sb-th{min-height:56px;height:auto}
+@media(max-width:600px){
+ .nms-editor>.sb-header-l{flex-wrap:wrap;gap:var(--gap-vert-s)}
+ .nms-editor>.sb-header-l>.sb-header-l-left{flex-basis:100%}
+ .nms-editor>.sb-header-l>.sb-header-l-right:has([data-edit-units]){width:100%;max-width:none;justify-content:flex-end}
+}
+
+.nms-view-button{width:auto;max-width:none;flex-shrink:0}
+.nms-editor.sb-fieldset-two-line .nms-sla-sections{grid-template-columns:minmax(0,1fr)}
+.nms-editor .sb-fieldset-section-heading .sb-section-header{flex-wrap:nowrap}
+.nms-editor .sb-section-header-left{overflow:hidden}
+.nms-editor .sb-section-header-left .sb-caption{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nms-editor .sb-section-header-right{flex-shrink:0}
+.nms-editor>.sb-header-l>.sb-header-l-right{flex-wrap:wrap;max-width:none;max-height:none}
+
+.nms-editor .nms-sla-fields{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),200px));align-items:start;justify-content:start}
+
+.nms-editor .nms-network-mac{width:300px;max-width:100%}
+
+/* Keep the two IP/mask pairs together when the identifier row wraps. */
+.nms-network-identifiers>.nms-network-mac{flex:0 0 auto}
+.nms-network-identifiers>.nms-network-addresses{width:calc(600px + var(--gap-horiz-m));max-width:100%;flex:0 0 auto}
+.nms-editor.sb-fieldset-two-line .nms-network-identifiers{flex-direction:column}
+
+.nms-editor [data-motion-section="Configuration"]>.sb-fieldset-section-content{background:var(--surface-2)}
+
+/* Navigation owns its DS surface and scroll; no Page/Fieldset surface wrapper. */
+.nms-groups .sb-side-nav.is-bar .sb-side-nav-row.is-group:hover:not(.is-disabled) .sb-side-nav-row-meta{display:flex}
+.nms-groups .sb-side-nav.is-bar .sb-side-nav-row.is-group:hover:not(.is-disabled) .sb-side-nav-row-actions{display:none}
+
+/* Responsive drawers retain native DS surfaces, independent of modal dialogs. */
+.nms-layout{position:relative}
+.nms-groups-close{display:none}
+@media(min-width:601px) and (max-width:1199px){
+ .nms-layout{gap:0}
+ .nms-groups{display:block;flex:0 0 0;width:0;overflow:hidden;visibility:hidden;transition:flex-basis 240ms ease,visibility 240ms,margin-right 240ms ease}
+ .nms-groups>.sb-side-nav{width:256px}
+ .groups-open .nms-groups{flex-basis:256px;margin-right:16px;visibility:visible}
+}
+@media(max-width:1199px){.nms-groups-close{display:inline-flex}}
+@media(max-width:600px){
+ .nms-groups{display:block;position:absolute;inset:16px auto 16px 16px;width:min(320px,calc(100% - 32px));z-index:30;transform:translateX(calc(-100% - 32px));visibility:hidden;transition:transform 240ms ease,visibility 240ms}
+ .groups-open .nms-groups{transform:translateX(0);visibility:visible}
+}
+@media(prefers-reduced-motion:reduce){.nms-groups{transition:none}}
+
+/* Compact Header actions follow the Search overlay pattern from Nav Bar. */
+
+.groups-open .nms-groups-trigger{display:none}
+.nms-search-trigger{display:none}
+.nms-page .sb-header-l-title{overflow:hidden}
+.nms-heading-text{min-width:0;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@container(max-width:900px){
+ .nms-header-search{display:none}
+ .nms-search-trigger{display:inline-flex}
+}
+@media(max-width:700px){
+ .nms-mobile-search{display:none}
+ .nms-search-trigger{display:inline-flex}
+}
+.nms-navigation-overlay{padding:var(--pad-vert-16) var(--pad-horiz-16);justify-content:flex-start;align-items:stretch}
+.nms-navigation-overlay>.sb-overlay-content{height:100%;width:min(320px,calc(100vw - 32px));transform:translateX(calc(-100% - 16px));transition:transform 200ms cubic-bezier(.2,0,0,1)}
+.nms-navigation-overlay.is-open>.sb-overlay-content{transform:translateX(0)}
+.nms-navigation-overlay .sb-side-nav{height:100%;width:100%;min-width:0}
+@media(prefers-reduced-motion:reduce){.nms-navigation-overlay>.sb-overlay-content{transition:none}}
+
+/* Equal side tracks center navigation against the entire bar, not free space. */
+@media(min-width:1251px){
+ .nms-top .sb-nav-bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+ .nms-top .sb-nav-bar-right{justify-self:end}
+}
+@media(max-width:1250px){
+ .nms-top .sb-nav-bar-center{display:none}
+ .nms-top .sb-nav-bar-button{display:inline-flex}
+ .nms-top .sb-nav-bar-right{margin-left:auto}
+}

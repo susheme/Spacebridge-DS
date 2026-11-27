@@ -15,3 +15,7 @@
 ## Заметки
 
 —
+
+## Playground
+
+Настройки контента: None, Segment Menu, Tab Bar, LED Panel; выравнивание слева или по центру. Right Slot → Buttons включает до двух icon-only кнопок и Action btn (Secondary S). Divider управляет разделителем, Compact показывает существующий Tablet layout на сцене 600px. HTML и CSS экспорта соответствуют выбранной композиции.

@@ -17,3 +17,5 @@
 —
 
 **11.11.2026:** радиус поля — `--radius-4`, Disabled border — `--border-soft`.
+
+**25.11.2026:** существующие фабрики доступны приложениям как `sbMkTextarea(opts)` и `sbMkTextareaField(opts, {label, subscription, description, twoRow})`. Разметка и стили не изменены.

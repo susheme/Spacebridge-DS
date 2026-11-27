@@ -65,7 +65,7 @@ window.COMP_CSS["input-field"] = `.sb-tf {
 .sb-tf.line-view.disabled { border-bottom-color: var(--border-soft); }`;
 
 window.COMP_CSS["input-field-wrap"] = `.sb-field { display: flex; flex-direction: column; width: 100%; }
-.sb-field-label { font-size: var(--body-font-size-l); font-weight: var(--font-weight-semibold); line-height: var(--headline-line-height-22); color: var(--text-tertiary); margin-bottom: 4px; }
+.sb-field-label { font-size: var(--title-font-size-s); font-weight: var(--font-weight-bold); line-height: var(--title-line-height-s); letter-spacing: var(--letter-spacing); color: var(--text-tertiary); margin-bottom: 4px; }
 .sb-field-sub { font-size: var(--body-font-size-s); font-weight: var(--font-weight-regular); line-height: var(--link-line-height); color: var(--text-secondary); margin-top: 8px; }
 .sb-field-sub--error { color: var(--error); }
 .sb-field-desc { font-size: var(--body-font-size-m); font-weight: var(--font-weight-regular); line-height: var(--body-line-height); color: var(--text-secondary); margin-top: 4px; }

@@ -67,9 +67,10 @@
 .sb-btn-mini svg { width: 16px; height: 16px; }
 
 /* ── Icon-only (square: width = height) ── */
-.sb-btn-icon   { min-width: unset; width: var(--btn-primary-min-height); padding: 0; }
+.sb-btn-icon   { flex: 0 0 auto; min-width: unset; width: var(--btn-primary-min-height); padding: 0; }
 /* Icon-Only Small — 24×24, radius-4, padding 4/2, gap 0 (Figma Buttons-Rounded-S) */
-.sb-btn-icon.sb-btn-sm {
+.sb-btn-icon.sb-btn-sm,
+.sb-btn-icon.sb-btn-mini {
   width: var(--btn-rounded-max-width-s);
   min-width: var(--btn-rounded-min-width-s);
   max-width: var(--btn-rounded-max-width-s);

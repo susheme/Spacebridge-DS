@@ -138,6 +138,13 @@
      media query. Дублируем правила для обоих случаев (CSS не позволяет
      OR'ить media query с обычным селектором). */
 }
+.sb-sub-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-horiz-s);
+  padding: var(--pad-vert-8) 0;
+}
+.sb-sub-nav-slot-right:has(.sb-sub-nav-actions) { align-self: center; }
 .sb-sub-nav.tablet {
   min-height: 58px;
   max-height: 114px;

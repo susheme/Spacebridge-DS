@@ -2,11 +2,12 @@
 
 One Line View / Two Line View — оболочка формы по спецификации пользователя от 18.11.2026.
 
-- Фабрика: `sbMkFieldset({ header, body, sections, view, actions, cls, attrs })`.
-- `header` — параметры штатного `sbMkHeaderL`, `actions` — параметры штатного `sbMkActionBar`; `body` — доверенная HTML-разметка потребителя.
+- Фабрика: `sbMkFieldset({ header, headerSize, body, sections, view, actions, cls, attrs })`.
+- `header` — параметры выбранного штатного `sbMkHeaderL` или `sbMkHeaderM`, `actions` — параметры штатного `sbMkActionBar`; `body` — доверенная HTML-разметка потребителя.
+- `headerSize: 'l' | 'm'` выбирает Header L (по умолчанию) или Header M независимо от One/Two Line View. В playground доступен селектор Header. Параметры слотов передаются через `header` по API выбранного хедера; для Header M поддерживается `divider:false`.
 - Высота 800px через `--fieldset-max-height`; min-height 320px. Ширина 100% в пределах существующих Figma-токенов 320–1280px (Mobile max 1024px).
 - Padding 0/16/16/16, gap m, radius 16, background, Shadow-L. Перепутанные horiz/vert имена в экспорте приведены к конвенции CSS DS.
-- Header L и Action Bar вне прокручиваемого body. Header L без дополнительных горизонтальных отступов: их обеспечивает оболочка.
+- Header L / Header M и Action Bar вне прокручиваемого body. Оба хедера без дополнительных горизонтальных отступов: их обеспечивает оболочка.
 - Это не Overlay: модальность и ограничение по высоте viewport задаёт потребитель. Интеграция в DPM выполняется отдельным этапом.
 - API Action Bar пока предоставляет массив buttons и align, без независимого левого слота сброса. Этот слот на референсе ещё не реализован; не подменять Action Bar собственной разметкой.
 

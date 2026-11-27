@@ -18,13 +18,15 @@ window.COMP_CSS["fieldsets"] = `.sb-fieldset {
 }
 .sb-fieldset:has(> .sb-action-bar) { padding-bottom: var(--pad-vert-0); }
 .sb-fieldset > .sb-header-l,
+.sb-fieldset > .sb-header-m,
 .sb-fieldset > .sb-action-bar {
   flex-shrink: 0;
   width: 100%;
   min-width: 0;
   max-width: none;
 }
-.sb-fieldset > .sb-header-l { padding-inline: var(--pad-horiz-0); }
+.sb-fieldset > .sb-header-l,
+.sb-fieldset > .sb-header-m { padding-inline: var(--pad-horiz-0); }
 .sb-fieldset-body {
   flex: 1;
   width: 100%;
@@ -78,31 +80,31 @@ window.COMP_CSS["fieldsets"] = `.sb-fieldset {
     return `<div class="sb-fieldset-section"><div class="sb-fieldset-section-heading">${sbMkSectionHeader({slotLeft:'<span class="sb-caption">'+title+'</span>'})}${description ? '<span class="sb-fieldset-description sb-sub">'+description+'</span>' : ''}</div><div class="sb-fieldset-section-content">${content}</div></div>`;
   }
   window.sbMkFieldsetSection = mkSection;
-  function mkFieldset({ header = {}, body = '', sections, view = 'one-line', actions = {}, cls = '', attrs = '' } = {}) {
+  function mkFieldset({ header = {}, headerSize = 'l', body = '', sections, view = 'one-line', actions = {}, cls = '', attrs = '' } = {}) {
     const content = Array.isArray(sections) ? '<div class="sb-fieldset-sections">'+sections.map(mkSection).join('')+'</div>' : body;
-    return `<section class="sb-fieldset${view === 'two-line' ? ' sb-fieldset-two-line' : ''}${cls ? ' ' + cls : ''}" ${attrs}>${sbMkHeaderL(header)}<div class="sb-fieldset-body">${content}</div>${sbMkActionBar(actions)}</section>`;
+    return `<section class="sb-fieldset${view === 'two-line' ? ' sb-fieldset-two-line' : ''}${cls ? ' ' + cls : ''}" ${attrs}>${headerSize === 'm' ? sbMkHeaderM(header) : sbMkHeaderL(header)}<div class="sb-fieldset-body">${content}</div>${sbMkActionBar(actions)}</section>`;
   }
   window.sbMkFieldset = mkFieldset;
   const actions = { align: 'right', buttons: [{ label: 'Cancel', variant: 'secondary' }, { label: 'Save Changes', variant: 'primary' }] };
-  function demo(long, view = 'one-line') {
+  function demo(long, view = 'one-line', headerSize = 'l') {
     const field = () => sbMkField({value:'Input',showTitle:false},{label:'Label'});
     const sections = [
       {title:'Title',content:view === 'two-line' ? sbMkSelField({placeholder:'Input'},{label:'Label'})+sbMkField({value:'Input',showTitle:false},{label:'Label',twoRow:true})+sbMkSelField({placeholder:'Input'},{label:'Label',twoRow:true}) : sbMkGrid({min:'var(--text-field-min-width)',gap:'m',items:[sbMkSelField({placeholder:'Input'},{label:'Label'}),field(),field()]})},
       {title:'Title',content:sbMkGrid({min:'var(--text-field-min-width)',gap:'m',items:[field(),field()]})},
       {title:'Title',description:'Subscription Text',content:sbMkUploaderArea({wide:true,hint:'JSON format only, up to 50 Mb',accept:'.json'})}
     ];
-    return mkFieldset({ header: { title: 'Headline' }, actions, view, sections:long ? sections.concat(sections, sections) : sections });
+    return mkFieldset({ header: { title: 'Headline' }, actions, view, headerSize, sections:long ? sections.concat(sections, sections) : sections });
   }
   sbRegister({
     name: 'fieldsets', title: 'Fieldsets',
-    description: sbT('One Line View and Two Line View: Header L, scrollable sections and Action Bar.', 'One Line View и Two Line View: Header L, прокручиваемые секции и Action Bar.'),
+    description: sbT('One Line View and Two Line View: Header L / Header M, scrollable sections and Action Bar.', 'One Line View и Two Line View: Header L / Header M, прокручиваемые секции и Action Bar.'),
     playground: {
       title: 'Fieldsets Playground', wide: true,
-      state: { long: false, view: 'two-line' },
-      controls(pg) { return pg.select('view',[{value:'one-line',label:'One Line View'},{value:'two-line',label:'Two Line View'}],{label:'View'})+pg.toggle('long', 'Long content'); },
-      render(s) { return demo(s.long, s.view); },
-      genCode() { return { html: '<!-- sbMkFieldset({header:{title:"Headline"}, view:"two-line", sections:[{title:"Title",content:fields}], actions:{align:"right",buttons:[{label:"Cancel"},{label:"Save Changes",variant:"primary"}]}}) -->', css: COMP_CSS.fieldsets }; }
+      state: { long: false, view: 'two-line', headerSize: 'l' },
+      controls(pg) { return pg.select('view',[{value:'one-line',label:'One Line View'},{value:'two-line',label:'Two Line View'}],{label:'View'})+pg.select('headerSize',[{value:'l',label:'Header L'},{value:'m',label:'Header M'}],{label:'Header'})+pg.toggle('long', 'Long content'); },
+      render(s) { return demo(s.long, s.view, s.headerSize); },
+      genCode(s) { return { html: `<!-- sbMkFieldset({header:{title:"Headline"}, headerSize:"${s.headerSize}", view:"${s.view}", sections:[{title:"Title",content:fields}], actions:{align:"right",buttons:[{label:"Cancel"},{label:"Save Changes",variant:"primary"}]}}) -->`, css: COMP_CSS.fieldsets }; }
     },
-    sections: [{ title: 'Anatomy', desc: sbT('Header L and Action Bar stay outside the scroll area. Height: 800px; width: 320–1280px, using Figma mode tokens. Two Line View places section titles on the left and content on the right; narrow forms stack them.', 'Header L и Action Bar находятся вне прокрутки. Высота 800px; ширина 320–1280px, через режимы токенов Figma. В Two Line View заголовки слева, контент справа; в узкой форме они располагаются друг под другом.'), preview: demo(false, 'two-line'), html: '<!-- sbMkFieldset({ header, body, actions }) -->', css: COMP_CSS.fieldsets }]
+    sections: [{ title: 'Anatomy', desc: sbT('Header L / Header M and Action Bar stay outside the scroll area. Height: 800px; width: 320–1280px, using Figma mode tokens. Two Line View places section titles on the left and content on the right; narrow forms stack them.', 'Header L / Header M и Action Bar находятся вне прокрутки. Высота 800px; ширина 320–1280px, через режимы токенов Figma. В Two Line View заголовки слева, контент справа; в узкой форме они располагаются друг под другом.'), preview: demo(false, 'two-line'), html: '<!-- sbMkFieldset({ header, body, actions }) -->', css: COMP_CSS.fieldsets }]
   });
 })();

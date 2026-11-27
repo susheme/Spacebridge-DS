@@ -117,6 +117,9 @@ window.COMP_CSS.textarea = `.sb-ta {
     </div>`;
   }
 
+  window.sbMkTextarea = mkTa;
+  window.sbMkTextareaField = mkTaField;
+
   sbRegister({
     name: 'textarea',
     title: 'Textarea',

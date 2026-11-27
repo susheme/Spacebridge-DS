@@ -51,20 +51,20 @@ window.SB_COMPONENTS = [
   { name: 'pagination',    file: 'pagination.js',     deps: ['buttons', 'input'] },  // на базе sb-btn-secondary + sb-tf
   { name: 'datepicker', file: 'datepicker.js', deps: ['buttons', 'popover', 'selectors'] },
   { name: 'table-footer',  file: 'table-footer.js',   deps: ['pagination'] },        // demo юзает sbMkPagination → ПОСЛЕ pagination
-  { name: 'header-s',      file: 'header-s.js',       deps: ['buttons', 'popover', 'context-menu', 'tool-bar'] }, // компактный хедер; действия сворачиваются в More
+  { name: 'header-s',      file: 'header-s.js',       deps: ['buttons', 'popover', 'context-menu', 'tool-bar', 'search-bar'] }, // компактный хедер; действия сворачиваются в More
   { name: 'header-m',      file: 'header-m.js',       deps: ['buttons', 'popover', 'context-menu', 'tool-bar'] },
   { name: 'header-l',      file: 'header-l.js',       deps: ['buttons', 'popover', 'context-menu', 'tool-bar'] }, // самый крупный; demo-слот юзает sbMkToolBar
   { name: 'nav-bar',       file: 'nav-bar.js',        deps: ['buttons', 'avatar', 'search-bar', 'kbd', 'context-menu', 'overlay', 'counters'] }, // top bar; search-overlay = sbMkOverlay (примитив)
   { name: 'tool-bar',      file: 'tool-bar.js',       deps: ['buttons', 'popover', 'context-menu', 'search-bar', 'tab-bar'] }, // 3 слота; действия = sbMkButton, overflow = sbMkPopover
   { name: 'led-panel',     file: 'led-panel.js',      deps: ['status'] },            // Status Indicators Panel, NAME + Status dot. ДОЛЖЕН быть до sub-nav.js (он юзает sbMkLedPanel в demo)
-  { name: 'sub-nav',       file: 'sub-nav.js',        deps: ['segment-menu', 'led-panel'] }, // sub-bar под Nav Bar; demo юзает sbMkSegmentMenu + sbMkLedPanel
+  { name: 'sub-nav',       file: 'sub-nav.js',        deps: ['segment-menu', 'led-panel', 'tab-bar', 'buttons'] }, // sub-bar под Nav Bar; demo юзает sbMkSegmentMenu + sbMkLedPanel
   { name: 'overlay',       file: 'overlay.js',        deps: ['file-uploader', 'buttons'] },     // примитив модальности; live-демо юзает sbMkUploader (framed в модалке)
   { name: 'side-navigation', file: 'side-navigation.js', deps: ['buttons', 'chevron', 'counters', 'context-menu', 'section-header'] }, // дерево навигации; edit/delete = sbMkButton
   { name: 'placeholders',  file: 'placeholder.js',    deps: [] },                    // заглушки изображений; собственная графика (allowlist INLINE_SVG_OK), зависимостей нет
   { name: 'cards',         file: 'cards.js',          deps: ['buttons', 'badge', 'status', 'counters', 'avatar', 'checkbox', 'tags', 'list', 'popover', 'context-menu', 'action-bar', 'grid-system', 'placeholders'] }, // контейнер-слоты; типы карточек = композиции, все примеры собраны фабриками DS; media-демо = sbMkPlaceholder
   { name: 'side-panel',    file: 'side-panel.js',     deps: ['header-s', 'search-bar', 'buttons', 'cards', 'badge', 'status', 'grid-system'] }, // панель ленты обновлений; демо: Header S + sbMkSearch + Notification Card (sbMkMark из status)
   { name: 'dialogues',     file: 'dialogues.js',      deps: ['badge', 'action-bar', 'overlay', 'checkbox', 'buttons', 'input'] }, // SB_SVG символ + sbMkActionBar футер; consent = sbMkCheckbox; form-поле = sbMkField/sbMkTextField (input) при регистрации; modal-демо зовёт sbShow* лениво
-  { name: 'fieldsets', file: 'fieldsets.js', deps: ['header-l', 'action-bar', 'grid-system', 'section-header', 'input', 'selectors', 'file-uploader'] },
+  { name: 'fieldsets', file: 'fieldsets.js', deps: ['header-l', 'header-m', 'action-bar', 'grid-system', 'section-header', 'input', 'selectors', 'file-uploader'] },
   { name: 'getting-started', file: 'getting-started.js', deps: ['buttons'] },                 // docs page, не playground
 ];
 

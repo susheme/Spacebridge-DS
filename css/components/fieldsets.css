@@ -18,13 +18,15 @@
 }
 .sb-fieldset:has(> .sb-action-bar) { padding-bottom: var(--pad-vert-0); }
 .sb-fieldset > .sb-header-l,
+.sb-fieldset > .sb-header-m,
 .sb-fieldset > .sb-action-bar {
   flex-shrink: 0;
   width: 100%;
   min-width: 0;
   max-width: none;
 }
-.sb-fieldset > .sb-header-l { padding-inline: var(--pad-horiz-0); }
+.sb-fieldset > .sb-header-l,
+.sb-fieldset > .sb-header-m { padding-inline: var(--pad-horiz-0); }
 .sb-fieldset-body {
   flex: 1;
   width: 100%;

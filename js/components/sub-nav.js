@@ -53,6 +53,13 @@ window.COMP_CSS["sub-nav"] = `.sb-sub-nav {
 }
 .sb-sub-nav-slot-center { justify-self: center; }
 .sb-sub-nav-slot-right  { justify-self: end; }
+.sb-sub-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-horiz-s);
+  padding: var(--pad-vert-8) 0;
+}
+.sb-sub-nav-slot-right:has(.sb-sub-nav-actions) { align-self: center; }
 .sb-sub-nav.tablet {
   min-height: 58px;
   max-height: 114px;
@@ -182,6 +189,40 @@ window.COMP_CSS["sub-nav"] = `.sb-sub-nav {
     { name: 'FAULT', status: 'error'      },
   ]);
 
+  function playgroundContent(s) {
+    if (s.content === 'segment') return sbMkSegmentMenu(
+      ['Operation', 'SLA & QoS', 'Statistics'], { selectedIndex: 0, iconPosition: 'none' }
+    );
+    if (s.content === 'tab-bar') return sbMkTabBar(
+      ['Operation', 'SLA & QoS', 'Statistics'], { selectedIndex: 0 }
+    );
+    if (s.content === 'led') return demoLed();
+    return '';
+  }
+
+  function playgroundNav(s) {
+    const content = playgroundContent(s);
+    const options = { divider: s.divider, mode: s.compact ? 'tablet' : undefined };
+    if (!s.rightButtons) return mkSubNav({
+      ...options, content, align: s.align, variant: s.content,
+    });
+    const buttons = [];
+    for (let i = 0; i < Number(s.iconCount); i++) {
+      buttons.push(sbMkButton({
+        icon: i === 0 ? 'add-line' : 'filter-line', size: 's',
+        attrs: ' aria-label="' + (i === 0 ? 'Add' : 'Filter') + '"',
+      }));
+    }
+    if (s.actionButton) buttons.push(sbMkButton({ label: 'Action', size: 's' }));
+    const right = buttons.length
+      ? '<div class="sb-sub-nav-actions">' + buttons.join('') + '</div>' : '';
+    return mkSubNav({ ...options,
+      left: s.align === 'left' ? content : '',
+      center: s.align === 'center' ? content : '',
+      right,
+    });
+  }
+
   sbRegister({
     name: 'sub-nav',
     title: 'Sub Nav',
@@ -189,6 +230,53 @@ window.COMP_CSS["sub-nav"] = `.sb-sub-nav {
       'A container strip below the Navigation Bar or a header, positioned sticky as the second chrome layer. It holds a Segment Menu, a Tab Bar, an LED Panel or their combination. Desktop and tablet variants are implemented; the mobile ones will follow as the Figma parameters arrive.',
       'Контейнер-полоса под Navigation Bar или хедером, sticky-позиционирована как второй слой хрома. Вмещает Segment Menu, Tab Bar, LED Panel или их комбинацию. Реализованы desktop- и tablet-варианты; мобильные добавятся по мере получения Figma-параметров.'
     ),
+    playground: {
+      title: 'Sub Nav Playground',
+      wide: true,
+      state: {
+        content: 'segment', align: 'left', rightButtons: false,
+        iconCount: '1', actionButton: true, divider: true, compact: false,
+      },
+      controls(pg) {
+        return sbPgGroup('Left / Center Content', `
+          ${pg.select('content', [
+            { value: 'none', label: 'None' },
+            { value: 'segment', label: 'Segment Menu' },
+            { value: 'tab-bar', label: 'Tab Bar' },
+            { value: 'led', label: 'LED Panel' },
+          ], { label: 'Content' })}
+          ${pg.select('align', [
+            { value: 'left', label: 'Left' },
+            { value: 'center', label: 'Center' },
+          ], { label: 'Alignment' })}
+        `) + sbPgGroup('Right Slot', `
+          <div class="pg-toggles">${pg.toggle('rightButtons', 'Buttons')}</div>
+          ${pg.select('iconCount', [
+            { value: '0', label: '0' },
+            { value: '1', label: '1' },
+            { value: '2', label: '2' },
+          ], { label: 'Icon-only btns' })}
+          <div class="pg-toggles">${pg.toggle('actionButton', 'Action btn')}</div>
+        `) + sbPgGroup('Layout', `
+          <div class="pg-toggles">
+            ${pg.toggle('divider', 'Divider')}
+            ${pg.toggle('compact', 'Compact')}
+          </div>
+        `);
+      },
+      render(s) {
+        return sbMkPreviewStage(playgroundNav(s), {
+          stageWidth: s.compact ? '600px' : '1200px', framed: false,
+        });
+      },
+      genCode(s) {
+        const keys = ['sub-nav'];
+        if (s.content !== 'none') keys.push(s.content === 'segment' ? 'segment-menu' : s.content === 'led' ? 'led-panel' : 'tab-bar');
+        if (s.content === 'tab-bar') keys.push('tabs');
+        if (s.rightButtons) keys.push('buttons');
+        return { html: playgroundNav(s), css: keys.map(key => COMP_CSS[key]).join('\n') };
+      },
+    },
     sections: [
       {
         title: sbT('Desktop — Segment Menu left-aligned', 'Desktop — Segment Menu слева'),

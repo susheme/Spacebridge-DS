@@ -51,3 +51,7 @@ Before editing, read applicable CLAUDE.md files, the component wiki, its factory
 Before delivery, review the diff for component selection, slot use, custom CSS overrides and consistency with the user's latest decisions. Then exercise the changed states and inspect browser screenshots at desktop and mobile widths. Passing structural tests does not establish design correctness. Report only the checks actually performed.
 
 DPM Cards use the default DS appearance, including Shadow-S. Do not pass border:true or override Card shadows, padding, radius or header styling without an explicit request. A framed form section is not a Card.
+
+## Dynamic content motion
+
+When adding/removing rows, rules, inline editors, template panels, tree branches or form feedback, preserve the user's scroll position, draft and focus. Animate both entry and exit, including the occupied layout space; do not remove the old content before its exit can run. Animate only affected content, not the entire page. Existing DS overlays/menus retain their native transitions. Support rapid reversals and prefers-reduced-motion, with no stale snapshots, duplicate IDs or interactive departing controls. Focus new fields with preventScroll, then reveal them with the smallest necessary scroll after expansion. Verify first/last item, populated/empty state, opening/closing, repeated clicks and mobile in the browser. Section Headers keep the DS height even with actions; never lift height constraints to accommodate buttons.

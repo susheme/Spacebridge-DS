@@ -204,6 +204,7 @@ window.COMP_CSS.headerL = `.sb-header-l {
         leftSymbol: 'none',
         titleText: 'short',
         rightCaption: false,
+        rightSearch: false,
         rightExtra: 'none',
         iconCount: '0',
         actionButton: false,
@@ -239,6 +240,7 @@ window.COMP_CSS.headerL = `.sb-header-l {
                 { value: '2', label: '2' },
               ], { label: 'Icon-only btns' })}
               <div class="pg-toggles">
+                ${pg.toggle('rightSearch', 'Search Bar')}
                 ${pg.toggle('rightCaption', 'Caption')}
                 ${pg.toggle('actionButton', 'Action btn')}
               </div>
@@ -281,6 +283,7 @@ window.COMP_CSS.headerL = `.sb-header-l {
         // ── Right slot ──
         // Static parts (caption + status/indicator) precede dynamic actions.
         const staticParts = [];
+        if (s.rightSearch) staticParts.push(sbMkSearch({ iconLeft: true, placeholder: 'Search' }));
         if (s.rightCaption) staticParts.push(`<span class="sb-caption" style="color:var(--text-secondary)">Additional info</span>`);
         const extraHtml = RIGHT_EXTRA_BUILD[rightExt]();
         if (extraHtml) staticParts.push(extraHtml);
@@ -363,6 +366,7 @@ window.COMP_CSS.headerL = `.sb-header-l {
 
         // Right
         const rightLines = [];
+        if (s.rightSearch) rightLines.push(sbMkSearch({ iconLeft: true, placeholder: 'Search' }));
         if (s.rightCaption) rightLines.push(`<span class="sb-caption">Additional info</span>`);
         const extraCode = RIGHT_EXTRA_CODE[rightExt];
         if (extraCode) rightLines.push(extraCode);
@@ -399,7 +403,7 @@ window.COMP_CSS.headerL = `.sb-header-l {
 ${leftInner}
   </div>${rightBlock}
 </div>`;
-        return { html, css: COMP_CSS.headerL };
+        return { html, css: COMP_CSS.headerL + (s.rightSearch ? '\n' + COMP_CSS['search-bar'] : '') };
       },
     },
     sections: [

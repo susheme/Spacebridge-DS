@@ -60,7 +60,22 @@ window.COMP_CSS.buttons = `.sb-btn {
 .sb-btn-with-label-text {
   color: var(--text-tertiary);
   white-space: nowrap;
-}`;
+}
+/* Icon-only controls retain their native square size in flex layouts. */
+.sb-btn-icon { flex: 0 0 auto; min-width: unset; width: var(--btn-primary-min-height); padding: 0; }
+.sb-btn-icon.sb-btn-sm,
+.sb-btn-icon.sb-btn-mini {
+  width: var(--btn-rounded-max-width-s);
+  min-width: var(--btn-rounded-min-width-s);
+  max-width: var(--btn-rounded-max-width-s);
+  height: var(--btn-rounded-max-height-s);
+  min-height: var(--btn-rounded-min-height-s);
+  max-height: var(--btn-rounded-max-height-s);
+  padding: var(--pad-horiz-4) var(--pad-vert-2);
+  gap: var(--gap-vert-0);
+  border-radius: var(--radius-4);
+}
+`;
 
 // --- BUTTONS ---
 (() => {

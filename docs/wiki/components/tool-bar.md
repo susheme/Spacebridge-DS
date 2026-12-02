@@ -2,10 +2,10 @@
 
 > 3 слота, smart-collapse. ИЗВЕСТНЫЙ БАГ: compact-режим сломан в двух местах — детали в BACKLOG.md.
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-12-02), между маркерами руками не править -->
 **Факты из кода:**
 - Файлы: `js/components/tool-bar.js` (584 строк) + `css/components/tool-bar.css` (173 строк)
-- Load order: 44/54 в `index.html`
+- Load order: 44/57 в `index.html`
 - Deps: `buttons`, `popover`, `context-menu`, `search-bar`, `tab-bar` (см. `js/_index.js`)
 - Используют его: `header-s`, `header-m`, `header-l`
 - Public API: `sbMkToolBar`, `sbMkToolBarActions`, `sbToolBarSyncMenu`, `sbWireToolBarFloating`

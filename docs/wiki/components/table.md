@@ -2,10 +2,10 @@
 
 > Spacebridge DS — компонент Table (хедеры, ячейки, состояния, footer, tool bar, пагинация, kebab). Статус: Incomplete (09.09.2026, решение юзера; был inProgress).
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-12-02), между маркерами руками не править -->
 **Факты из кода:**
 - Файлы: `js/components/table.js` (860 строк) + `css/components/table.css` (202 строк)
-- Load order: 26/54 в `index.html`
+- Load order: 26/57 в `index.html`
 - Deps: `checkbox`, `chevron`, `avatar`, `toggles`, `context-menu`, `buttons` (см. `js/_index.js`)
 - Используют его: никто
 - Public API: `sbMkTable`, `sbMkTableSecondary`, `sbMkTableCell`, `sbMkTableToolBar`, `sbMkTableFull`, `sbTablePage`, `sbTableSort`, `sbTableSelectAll`, `sbTableRowSelect`

@@ -2,10 +2,10 @@
 
 > Counters — скелет; заметки заполняются по ходу работы.
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-12-02), между маркерами руками не править -->
 **Факты из кода:**
 - Файлы: `js/components/counters.js` (121 строк) — CSS-файла нет
-- Load order: 14/54 в `index.html`
+- Load order: 14/57 в `index.html`
 - Deps: нет (см. `js/_index.js`)
 - Используют его: `file-uploader`, `nav-bar`, `side-navigation`, `cards`
 - Public API: `sbMkCounter`

@@ -2,10 +2,10 @@
 
 > Spacebridge DS Cards — 5 типов закоммичены (aa2d028, 01.09.2026), статус Incomplete; механика слотов, гочи, хвосты
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-12-02), между маркерами руками не править -->
 **Факты из кода:**
 - Файлы: `js/components/cards.js` (663 строк) + `css/components/cards.css` (241 строк)
-- Load order: 51/54 в `index.html`
+- Load order: 51/57 в `index.html`
 - Deps: `buttons`, `badge`, `status`, `counters`, `avatar`, `checkbox`, `tags`, `list`, `popover`, `context-menu`, `action-bar`, `grid-system`, `placeholders` (см. `js/_index.js`)
 - Используют его: `side-panel`
 - Public API: `sbMkCard`, `sbMkCardHeader`

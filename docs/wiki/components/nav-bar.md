@@ -2,10 +2,10 @@
 
 # Nav Bar — что это и зачем
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-12-02), между маркерами руками не править -->
 **Факты из кода:**
 - Файлы: `js/components/nav-bar.js` (1203 строк) + `css/components/nav-bar.css` (321 строк)
-- Load order: 48/54 в `index.html`
+- Load order: 48/57 в `index.html`
 - Deps: `buttons`, `avatar`, `search-bar`, `kbd`, `context-menu`, `overlay`, `counters` (см. `js/_index.js`)
 - Используют его: никто
 - Public API: `sbSelectNavBtn`, `sbNavBarDropdownOpen`, `sbNavBarDropdownClose`, `sbNavBarDropdownBridge`, `sbNavBarDropdownClick`, `sbNavBarOpenSearch`, `sbNavBarCloseSearch`, `sbMkNavBar`, `sbMkNavBtn`, `sbWireNavBarFloating`, `sbWireNavBarSmartCollapse`, `sbMkLangSwitcher`, `sbNavBarLangOpen`, `sbNavBarLangClose`, `sbNavBarLangBridge`, `sbNavBarLangPick`

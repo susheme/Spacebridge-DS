@@ -77,6 +77,9 @@
 <link rel="stylesheet" href="css/components/placeholder.css">
 <link rel="stylesheet" href="css/components/cards.css">
 <link rel="stylesheet" href="css/components/fieldsets.css">
+<link rel="stylesheet" href="css/components/form-login.css">
+<link rel="stylesheet" href="effects/wave-background/wave-background.css">
+<link rel="stylesheet" href="css/components/wave-background.css">
 <link rel="stylesheet" href="css/components/side-panel.css">
 
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
@@ -107,7 +110,7 @@
       <!-- Бейдж версии наполняется скриптом ниже через sbMkBadgeStatus: разметку
            Status руками не пишем. Версия живёт в data-version — единственный
            источник, из него же её читает Info Footer в подвале. -->
-      <span class="sb-nav-bar-badge" id="dsVersionBadge" data-version="v1.15.0"></span>
+      <span class="sb-nav-bar-badge" id="dsVersionBadge" data-version="v1.16.0"></span>
     </div>
     <div class="sb-nav-bar-center"></div>
     <div class="sb-nav-bar-right" id="dsNavRight">
@@ -257,6 +260,9 @@
 <!-- dialogues — архитектурный стаб (окно поверх Overlay; спека ожидается) -->
 <script src="js/components/dialogues.js"></script>
 <script src="js/components/fieldsets.js"></script>
+<script src="js/components/form-login.js"></script>
+<script src="effects/wave-background/wave-background.js"></script>
+<script src="js/components/wave-background.js"></script>
 <script src="js/components/getting-started.js"></script>
 
 <script src="js/init.js"></script>
@@ -336,7 +342,7 @@
   var el = document.getElementById('app-info-footer');
   if (!el || typeof sbMkInfoFooter !== 'function') return;
   var badge = document.getElementById('dsVersionBadge');
-  var ver = badge ? badge.getAttribute('data-version') : 'v1.15.0';
+  var ver = badge ? badge.getAttribute('data-version') : 'v1.16.0';
   el.innerHTML = sbMkInfoFooter({
     variant: 'long',
     align: 'center',

@@ -2,12 +2,12 @@
 
 > 4 типа (info/success/warning/error), left-marker 4px; sbDocNote рендерит именно Banner.
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-12-02), между маркерами руками не править -->
 **Факты из кода:**
 - Файлы: `js/components/banners.js` (675 строк) + `css/components/banners.css` (165 строк)
-- Load order: 5/54 в `index.html`
+- Load order: 5/57 в `index.html`
 - Deps: `chevron`, `badge`, `buttons` (см. `js/_index.js`)
-- Используют его: `snackbar`
+- Используют его: `snackbar`, `form-login`, `wave-background`
 - Public API: `sbMkBanner`, `sbBannerToggle`, `sbBannerSyncOverflow`, `sbMkNotifBar`
 - COMP_CSS: `banners`
 <!-- GEN:END -->

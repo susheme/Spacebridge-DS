@@ -2,12 +2,12 @@
 
 # File Uploader — done (24.07.2026)
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-12-02), между маркерами руками не править -->
 **Факты из кода:**
 - Файлы: `js/components/file-uploader.js` (477 строк) + `css/components/file-uploader.css` (218 строк)
-- Load order: 38/54 в `index.html`
+- Load order: 38/57 в `index.html`
 - Deps: `badge`, `header-xs`, `counters`, `toggles`, `buttons` (см. `js/_index.js`)
-- Используют его: `overlay`
+- Используют его: `overlay`, `fieldsets`
 - Public API: `sbMkUploaderArea`, `sbMkUploadCell`, `sbUploaderSyncCounter`, `sbUploaderCellRemove`, `sbUploaderDemoStyle`, `sbUploaderRetry`, `sbUploaderDragOver`, `sbUploaderDragLeave`, `sbUploaderDrop`, `sbUploaderPick`, `sbUploaderFiles`, `sbMkUploader`
 - COMP_CSS: `file-uploader`
 <!-- GEN:END -->

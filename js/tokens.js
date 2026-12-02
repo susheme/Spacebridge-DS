@@ -15,6 +15,11 @@ window.COLOR_TOKENS = [
     { name: '--secondary',     light: '#295AA3',             dark: '#4A9EFF' },
     { name: '--tertiary',      light: '#13273F',             dark: '#1C3A5C' },
   ]},
+  { label: 'Gold Gradient', tokens: [
+    { name: '--gold-light', light: '#FFE998', dark: '#FFE998' },
+    { name: '--gold-deep', light: '#57370D', dark: '#57370D' },
+    { name: '--gradient-gold', light: 'linear-gradient(90deg, var(--gold-light), var(--gold-deep))', dark: 'linear-gradient(90deg, var(--gold-light), var(--gold-deep))' },
+  ]},
   { label: 'Background', tokens: [
     { name: '--background',   light: '#FFFFFF',             dark: '#0D1117' },
     { name: '--surface-1',    light: '#F5F6F7',             dark: '#141C29' },

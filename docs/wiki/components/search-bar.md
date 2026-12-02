@@ -2,12 +2,12 @@
 
 > В Search Bar опции iconLeft и rightSlot взаимоисключают .sb-search-btn. Используется для глобального поиска с KBS-подсказкой (NAV cmd+K).
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-12-02), между маркерами руками не править -->
 **Факты из кода:**
 - Файлы: `js/components/search-bar.js` (184 строк) + `css/components/search-bar.css` (85 строк)
-- Load order: 16/54 в `index.html`
+- Load order: 16/57 в `index.html`
 - Deps: `kbd` (см. `js/_index.js`)
-- Используют его: `nav-bar`, `tool-bar`, `side-panel`
+- Используют его: `header-s`, `nav-bar`, `tool-bar`, `side-panel`
 - Public API: `sbMkSearch`
 - COMP_CSS: `search-bar`
 <!-- GEN:END -->

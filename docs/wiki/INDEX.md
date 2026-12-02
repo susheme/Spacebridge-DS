@@ -55,7 +55,7 @@
 - [toc.md](components/toc.md) — Sticky Table of Contents — скелет; заметки заполняются по ходу работы.
 - [breadcrumbs.md](components/breadcrumbs.md) — Breadcrumbs — скелет; заметки заполняются по ходу работы.
 - [pagination.md](components/pagination.md) — Pagination — скелет; заметки заполняются по ходу работы.
-- [datepicker.md](components/datepicker.md) — Выбор одной даты: Button + Popover, существующие токены DS. Статус In Progress.
+- [datepicker.md](components/datepicker.md) — Выбор одной даты: Button + Selector + Popover, существующие токены DS. Статус In Progress.
 - [table-footer.md](components/table-footer.md) — Pagination (центр) + «Selected: N» (право); page-size селектора нет — см. BACKLOG.md.
 - [header-s.md](components/header-s.md) — Header S — скелет; заметки заполняются по ходу работы.
 - [header-m.md](components/header-m.md) — Header M — скелет; заметки заполняются по ходу работы.
@@ -70,6 +70,9 @@
 - [cards.md](components/cards.md) — Spacebridge DS Cards — 5 типов закоммичены (aa2d028, 01.09.2026), статус Incomplete; механика слотов, гочи,…
 - [side-panel.md](components/side-panel.md) — Панель ленты обновлений (updates feed); демо: Header S + Search + Notification Card.
 - [dialogues.md](components/dialogues.md) — Два типа с одной разметкой: alert информирует (OK, alertdialog, Esc выключен), confirm просит решение…
+- [fieldsets.md](components/fieldsets.md) — Fieldsets
+- [form-login.md](components/form-login.md) — Form Login
+- [wave-background.md](components/wave-background.md) — Wave Background
 - [getting-started.md](components/getting-started.md) — Getting Started — скелет; заметки заполняются по ходу работы.
 <!-- GEN:COMPONENTS:END -->
 
@@ -125,3 +128,5 @@
 - [gui-composition.md](infra/gui-composition.md) — сборка приложения из Page, Nav Bar, Side Navigation, Headers и Section Header; пример DPM.
 
 - [Fieldsets — One Line View](components/fieldsets.md): оболочка формы, Header L + прокрутка + Action Bar.
+
+- [Form Login](components/form-login.md): форма входа, размеры 320–384px, Header M и playground состояний.

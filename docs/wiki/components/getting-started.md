@@ -2,10 +2,10 @@
 
 > Getting Started — скелет; заметки заполняются по ходу работы.
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-12-02), между маркерами руками не править -->
 **Факты из кода:**
-- Файлы: `js/components/getting-started.js` (298 строк) — CSS-файла нет
-- Load order: 54/54 в `index.html`
+- Файлы: `js/components/getting-started.js` (319 строк) — CSS-файла нет
+- Load order: 57/57 в `index.html`
 - Deps: `buttons` (см. `js/_index.js`)
 - Используют его: никто
 - Public API: нет window-экспортов
@@ -39,3 +39,21 @@ flex-пара: догма-тест запрещает инлайновый flex,
 
 **CSS.** Своего CSS-файла у страницы нет — вся вёрстка на docs-стилях
 (`css/docs.css`: `.color-grid`, `.color-swatch`, `.typo-scale`).
+
+
+## Gold Gradient
+
+The Color Palette includes the explicitly requested Gold Gradient group from
+`js/tokens.js`: `--gold-light` (#FFE998), `--gold-deep` (#57370D), and
+`--gradient-gold` (90-degree light-to-deep gradient). Stops are identical in both
+themes. Existing swatch rendering, theme refresh and click-to-copy support the
+gradient alongside solid colors. Wave Background uses these shared stops for its
+autonomous gold sweep; pointer interaction uses Primary.
+
+## Animated Backgrounds
+
+The Wave Background entry links to `#wave-background`, the shared GitHub source,
+and the ZIP matching the Nav Bar version. Its thumbnail mounts the same effect
+with `motion:false` and `interactive:false`; it has no continuous animation.
+The page's `onMount()` returns the disposal function to the route lifecycle.
+The reusable runtime is loaded before Getting Started in `index.html`.

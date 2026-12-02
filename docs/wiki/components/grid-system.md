@@ -2,12 +2,12 @@
 
 > Примитивы раскладки: Flex, Flex Item, Grid (auto-fit + minmax), Page. 12-колоночной сетки нет намеренно.
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-12-02), между маркерами руками не править -->
 **Факты из кода:**
 - Файлы: `js/components/grid-system.js` (497 строк) + `css/components/grid-system.css` (170 строк)
-- Load order: 2/54 в `index.html`
+- Load order: 2/57 в `index.html`
 - Deps: нет (см. `js/_index.js`)
-- Используют его: `cards`, `side-panel`
+- Используют его: `cards`, `side-panel`, `fieldsets`, `wave-background`
 - Public API: `sbMkFlex`, `sbMkFlexItem`, `sbMkGrid`, `sbMkPage`
 - COMP_CSS: `grid-system`
 <!-- GEN:END -->

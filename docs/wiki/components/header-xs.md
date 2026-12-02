@@ -2,10 +2,10 @@
 
 > Header XS — скелет; заметки заполняются по ходу работы.
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-12-02), между маркерами руками не править -->
 **Факты из кода:**
-- Файлы: `js/components/header-xs.js` (314 строк) + `css/components/header-xs.css` (58 строк)
-- Load order: 37/54 в `index.html`
+- Файлы: `js/components/header-xs.js` (315 строк) + `css/components/header-xs.css` (59 строк)
+- Load order: 37/57 в `index.html`
 - Deps: `buttons`, `badge` (см. `js/_index.js`)
 - Используют его: `file-uploader`, `toast`
 - Public API: `sbMkHeaderXS`

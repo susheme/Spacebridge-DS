@@ -1,0 +1,16 @@
+/* The ribbon drifts as one layer while its curves share a slow bend cycle. */
+.sb-wave-host{position:relative;isolation:isolate;overflow:hidden}
+.sb-wave-background{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.sb-wave-response{position:absolute;inset:-5%;}
+.sb-wave-drift{width:100%;height:100%;animation:sb-wave-breathe 18s ease-in-out infinite alternate;will-change:transform}
+.sb-wave-svg{display:block;width:100%;height:100%;color:var(--primary)}
+.sb-wave-stop{stop-color:var(--text-secondary);stop-opacity:.24}
+.sb-wave-gold-light{stop-color:var(--gold-light);stop-opacity:.72}
+.sb-wave-gold-deep{stop-color:var(--gold-deep);stop-opacity:.72}
+@keyframes sb-wave-breathe{from{transform:translate3d(-12px,14px,0)}to{transform:translate3d(12px,-14px,0)}}
+.sb-wave-background.is-paused .sb-wave-drift{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){
+ .sb-wave-drift{animation:none;will-change:auto}
+ .sb-wave-response{transform:none;transition:none}
+ .sb-wave-stop{transition:none}
+}

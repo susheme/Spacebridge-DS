@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wave Background — standalone example</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="wave-background.css">
+  <link rel="stylesheet" href="example.css">
+  <script src="wave-background.js"></script>
+</head>
+<body>
+  <main id="wave-demo" aria-label="Wave Background demonstration">
+    <!-- Add the application's foreground content here.
+         Use data-wave-ignore on forms or navigation to exclude pointer effects. -->
+  </main>
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      document.documentElement.dataset.theme = params.get('theme') === 'dark' ? 'dark' : 'light';
+      const root = document.getElementById('wave-demo');
+      const options = {motion: params.get('motion') !== 'false', interactive: params.get('interactive') !== 'false'};
+      let dispose = sbMountWaveBackground(root, options);
+      window.addEventListener('pagehide', () => dispose());
+      window.addEventListener('pageshow', event => {
+        if (event.persisted) dispose = sbMountWaveBackground(root, options);
+      });
+    })();
+  </script>
+</body>
+</html>

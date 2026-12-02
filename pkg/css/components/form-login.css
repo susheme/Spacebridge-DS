@@ -1,0 +1,40 @@
+/* Файл собран tools/gen-pkg.js — руками не править. */
+
+/* --- [SYNC:formLogin] Form Login — Fieldset composition --- */
+.sb-form-login {
+  width: var(--fieldset-login-max-width);
+  min-width: var(--fieldset-login-min-width);
+  max-width: var(--fieldset-login-max-width);
+  margin: 0;
+}
+.sb-form-login > .sb-fieldset {
+  width: 100%;
+  min-width: 0;
+  max-width: var(--fieldset-login-max-width);
+  height: auto;
+  min-height: var(--fieldset-min-height);
+  max-height: var(--fieldset-max-height);
+  padding: var(--pad-vert-0) var(--pad-horiz-16);
+  align-items: flex-start;
+  gap: var(--gap-vert-m);
+}
+.sb-form-login .sb-fieldset-body { scrollbar-gutter: auto; }
+.sb-form-login-fields { display: flex; flex-direction: column; gap: var(--gap-vert-m); }
+.sb-form-login-caption { color: var(--text-secondary); margin-bottom: var(--gap-vert-m); }
+.sb-form-login .sb-tf, .sb-form-login .sb-pw { width: 100%; min-width: 0; }
+.sb-form-login-required { color: var(--error); }
+.sb-form-login > .sb-fieldset > .sb-action-bar { padding-inline: var(--pad-horiz-0); }
+.sb-form-login-recovery { display: flex; align-items: center; gap: var(--gap-horiz-s); color: var(--primary); }
+.sb-form-login-recovery svg { display: block; }
+.sb-form-login .sb-field-sub { display: grid; grid-template-rows: 0fr; opacity: 0; margin-top: 0; transition: grid-template-rows .18s ease, opacity .18s ease, margin-top .18s ease; }
+.sb-form-login .sb-field-sub > span { min-height: 0; overflow: hidden; }
+.sb-form-login .sb-field-sub.is-visible { grid-template-rows: 1fr; opacity: 1; margin-top: var(--gap-vert-s); }
+.sb-form-login-feedback { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .18s ease, opacity .18s ease, visibility .18s; }
+.sb-form-login-feedback-inner { min-height: 0; overflow: hidden; }
+.sb-form-login-feedback .sb-notif-bar { margin-top: var(--gap-vert-m); }
+.sb-form-login-feedback.is-visible { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+.sb-form-login-recovery { margin-top: var(--gap-vert-m); }
+@media (prefers-reduced-motion: reduce) {
+  .sb-form-login-feedback, .sb-form-login .sb-field-sub { transition: none; }
+}
+/* --- [/SYNC:formLogin] --- */

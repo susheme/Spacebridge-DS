@@ -2,11 +2,11 @@
 
 > Standard List (Profile/Info/Control); Property List — отдельная NAV-страница, но живёт в этом же файле.
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-12-02), между маркерами руками не править -->
 **Факты из кода:**
 - Файлы: `js/components/list.js` (1073 строк) + `css/components/list.css` (261 строк)
 - Файл общий с: `property-list`
-- Load order: 24/54 в `index.html`
+- Load order: 24/57 в `index.html`
 - Deps: `toggles`, `buttons` (см. `js/_index.js`)
 - Используют его: `toast`, `cards`
 - Public API: `sbSelectInfoCell`, `sbMkInfoCell`, `sbMkPropertyCell`, `sbMkPropertyList`

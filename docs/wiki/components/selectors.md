@@ -2,12 +2,12 @@
 
 > Selectors / Dropdowns — скелет; заметки заполняются по ходу работы.
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-12-02), между маркерами руками не править -->
 **Факты из кода:**
-- Файлы: `js/components/selectors.js` (332 строк) — CSS-файла нет
-- Load order: 27/54 в `index.html`
+- Файлы: `js/components/selectors.js` (373 строк) — CSS-файла нет
+- Load order: 27/57 в `index.html`
 - Deps: `chevron`, `input`, `popover`, `context-menu` (см. `js/_index.js`)
-- Используют его: никто
+- Используют его: `datepicker`, `fieldsets`
 - Public API: `sbMkSel`, `sbMkSelRow`, `sbMkSelField`
 - COMP_CSS: `selector`
 <!-- GEN:END -->

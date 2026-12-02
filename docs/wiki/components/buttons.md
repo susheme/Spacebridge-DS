@@ -2,12 +2,12 @@
 
 > Button — фабрика sbMkButton СДЕЛАНА 04.08.2026, ~150 мест мигрированы; догма Клементия закрыта полностью
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-12-02), между маркерами руками не править -->
 **Факты из кода:**
-- Файлы: `js/components/buttons.js` (318 строк) + `css/components/buttons.css` (253 строк)
-- Load order: 3/54 в `index.html`
+- Файлы: `js/components/buttons.js` (333 строк) + `css/components/buttons.css` (254 строк)
+- Load order: 3/57 в `index.html`
 - Deps: нет (см. `js/_index.js`)
-- Используют его: `badge`, `banners`, `snackbar`, `action-bar`, `popover`, `header-xs`, `file-uploader`, `status`, `toast`, `list`, `property-list`, `table`, `section-header`, `pagination`, `datepicker`, `header-s`, `header-m`, `header-l`, `nav-bar`, `tool-bar`, `overlay`, `side-navigation`, `cards`, `side-panel`, `dialogues`, `getting-started`
+- Используют его: `badge`, `banners`, `snackbar`, `action-bar`, `popover`, `header-xs`, `file-uploader`, `status`, `toast`, `list`, `property-list`, `table`, `section-header`, `pagination`, `datepicker`, `header-s`, `header-m`, `header-l`, `nav-bar`, `tool-bar`, `sub-nav`, `overlay`, `side-navigation`, `cards`, `side-panel`, `dialogues`, `form-login`, `wave-background`, `getting-started`
 - Public API: `sbMkButton`, `sbMkButtonWithLabel`
 - COMP_CSS: `buttons`
 <!-- GEN:END -->

@@ -2,13 +2,13 @@
 
 > Textarea — скелет; заметки заполняются по ходу работы.
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-12-02), между маркерами руками не править -->
 **Факты из кода:**
-- Файлы: `js/components/textarea.js` (167 строк) + `css/components/textarea.css` (79 строк)
-- Load order: 18/54 в `index.html`
+- Файлы: `js/components/textarea.js` (225 строк) + `css/components/textarea.css` (79 строк)
+- Load order: 18/57 в `index.html`
 - Deps: `input` (см. `js/_index.js`)
 - Используют его: никто
-- Public API: нет window-экспортов
+- Public API: `sbMkTextarea`, `sbMkTextareaField`
 - COMP_CSS: `textarea`
 <!-- GEN:END -->
 

@@ -2,13 +2,13 @@
 
 > Выбор одной даты: Button + Selector + Popover, существующие токены DS. Статус In Progress.
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-12-02), между маркерами руками не править -->
 **Факты из кода:**
-- Файлы: `js/components/datepicker.js` (106 строк) + `css/components/datepicker.css` (30 строк)
-- Load order: 35/54 в `index.html`
-- Deps: `buttons`, `popover` (см. `js/_index.js`)
+- Файлы: `js/components/datepicker.js` (200 строк) + `css/components/datepicker.css` (42 строк)
+- Load order: 35/57 в `index.html`
+- Deps: `buttons`, `popover`, `selectors` (см. `js/_index.js`)
 - Используют его: никто
-- Public API: `sbMkDatepicker`
+- Public API: `sbMkDatepicker`, `sbDatepickerMenuOpen`, `sbDatepickerInputCommit`, `sbDatepickerInputKey`
 - COMP_CSS: `datepicker`
 <!-- GEN:END -->
 

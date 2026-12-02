@@ -2,11 +2,11 @@
 
 > Header S — скелет; заметки заполняются по ходу работы.
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-12-02), между маркерами руками не править -->
 **Факты из кода:**
 - Файлы: `js/components/header-s.js` (464 строк) + `css/components/header-s.css` (173 строк)
-- Load order: 45/54 в `index.html`
-- Deps: `buttons`, `popover`, `context-menu`, `tool-bar` (см. `js/_index.js`)
+- Load order: 45/57 в `index.html`
+- Deps: `buttons`, `popover`, `context-menu`, `tool-bar`, `search-bar` (см. `js/_index.js`)
 - Используют его: `side-panel`
 - Public API: `sbMkHeaderS`, `sbMkHeaderSActions`, `sbHeaderSSyncMenu`
 - COMP_CSS: `headerS`

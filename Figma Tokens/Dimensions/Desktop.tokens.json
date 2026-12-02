@@ -450,6 +450,88 @@
       }
     }
   },
+  "Fieldset": {
+    "Max Width": {
+      "$type": "number",
+      "$value": 1280,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:2193:633",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "Min Width": {
+      "$type": "number",
+      "$value": 320,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:2193:634",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "Min Hight": {
+      "$type": "number",
+      "$value": 320,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:2193:635",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "Max Hight": {
+      "$type": "number",
+      "$value": 800,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:2193:636",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "Max Width-Login": {
+      "$type": "number",
+      "$value": 384,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:2394:18596",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "Min Width-Login": {
+      "$type": "number",
+      "$value": 320,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:2394:18597",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "Min Hight-Login": {
+      "$type": "number",
+      "$value": 320,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:2394:18598",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "Max Hight-Login": {
+      "$type": "number",
+      "$value": 640,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:2394:18599",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    }
+  },
   "Grid": {
     "tile-min-width": {
       "$type": "number",
@@ -1625,48 +1707,6 @@
             "ALL_SCOPES"
           ]
         }
-      }
-    }
-  },
-  "Fieldset": {
-    "Max Width": {
-      "$type": "number",
-      "$value": 1280,
-      "$extensions": {
-        "com.figma.variableId": "VariableID:2193:633",
-        "com.figma.scopes": [
-          "ALL_SCOPES"
-        ]
-      }
-    },
-    "Min Width": {
-      "$type": "number",
-      "$value": 320,
-      "$extensions": {
-        "com.figma.variableId": "VariableID:2193:634",
-        "com.figma.scopes": [
-          "ALL_SCOPES"
-        ]
-      }
-    },
-    "Min Hight": {
-      "$type": "number",
-      "$value": 320,
-      "$extensions": {
-        "com.figma.variableId": "VariableID:2193:635",
-        "com.figma.scopes": [
-          "ALL_SCOPES"
-        ]
-      }
-    },
-    "Max Hight": {
-      "$type": "number",
-      "$value": 800,
-      "$extensions": {
-        "com.figma.variableId": "VariableID:2193:636",
-        "com.figma.scopes": [
-          "ALL_SCOPES"
-        ]
       }
     }
   },

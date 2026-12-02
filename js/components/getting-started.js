@@ -41,8 +41,14 @@ sbRegister({
     'Spacebridge UI is the design system for satellite communication and network management software. Built for clarity, precision and 24/7 operational environments. This page holds the foundation: color tokens, the type scale, size tokens and effect styles.',
     'Spacebridge UI — дизайн-система для ПО спутниковой связи и управления сетями. Создана ради ясности, точности и круглосуточных операционных сред. На этой странице — фундамент: цветовые токены, типографическая шкала, размерные токены и стили эффектов.'
   ),
+  onMount() {
+    const preview = document.getElementById('gs-wave-preview');
+    return preview ? sbMountWaveBackground(preview, { motion: false, interactive: false }) : undefined;
+  },
   renderPage() {
     const colorGroups = window.COLOR_TOKENS;
+    const versionBadge = document.querySelector('[data-version]');
+    const version = (versionBadge && versionBadge.getAttribute('data-version') || 'v1.16.0').replace(/^v/, '');
 
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
 
@@ -179,6 +185,7 @@ sbRegister({
       { id: 'sec-color-palette', label: sbT('Color Palette', 'Цветовая палитра') },
       { id: 'sec-typography',    label: sbT('Typography', 'Типографика') },
       { id: 'sec-size-tokens',   label: sbT('Size Tokens', 'Размерные токены') },
+      { id: 'sec-animated-backgrounds', label: sbT('Animated Backgrounds', 'Анимированные фоны') },
       { id: 'sec-effect-styles', label: sbT('Effect Styles', 'Стили эффектов') },
     ];
 
@@ -222,6 +229,20 @@ sbRegister({
           'Радиусы, толщины обводок, гэпы и отступы из размерных токенов Figma. Значения gap и padding зависят от брейкпоинта. Клик по ячейке копирует var()-ссылку.'
         )}</div>
         ${sizeHTML}
+      </div>
+
+      <div class="comp-section" id="sec-animated-backgrounds">
+        <h2 class="comp-title sb-title-l">${sbT('Animated Backgrounds', 'Анимированные фоны')}</h2>
+        <div class="comp-desc sb-body-m">${sbT(
+          'Wave Background: SVG waves with a gold sweep and a fading Primary pointer trail. Open the playground to try the animation.',
+          'Wave Background: SVG-волны с золотым переливом и затухающим следом Primary. Откройте плейграунд, чтобы проверить анимацию.'
+        )}</div>
+        <div id="gs-wave-preview" class="sb-wave-overview" aria-hidden="true"></div>
+        ${sbMkFlex({ gap: 's', wrap: true, content:
+          sbMkButton({ label: sbT('Open component', 'Открыть компонент'), size: 'm', variant: 'primary', href: '#wave-background' }) +
+          sbMkButton({ label: sbT('Source', 'Исходники'), size: 'm', href: 'https://github.com/susheme/Spacebridge-DS/tree/main/effects/wave-background', attrs: ' target="_blank" rel="noopener"' }) +
+          sbMkButton({ label: sbT('Download ZIP', 'Скачать ZIP'), size: 'm', icon: 'download-2-line', iconSize: 'S', href: 'downloads/spacebridge-wave-background-' + version + '.zip', attrs: ' download' })
+        })}
       </div>
 
       <div class="comp-section" id="sec-effect-styles">

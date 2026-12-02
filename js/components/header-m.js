@@ -16,6 +16,7 @@ window.COMP_CSS.headerM = `.sb-header-m {
   align-items: center;
   border-radius: var(--radius-0);
   background: var(--background);
+  /* Enables @container queries below — Header M reacts to its own width. */
   container-type: inline-size;
 }
 /* Нижний разделитель включён по умолчанию в sbMkHeaderM. */
@@ -32,6 +33,8 @@ window.COMP_CSS.headerM = `.sb-header-m {
   color: var(--text-tertiary);
 }
 
+/* Same shrink-protection pattern as Header L — only the title compresses
+   under pressure; right slot's actions / badges stay rigid. */
 .sb-header-m-left {
   flex: 1 1 0;
   min-width: 0;
@@ -40,7 +43,9 @@ window.COMP_CSS.headerM = `.sb-header-m {
   flex-shrink: 0;
   justify-content: flex-end;
 }
-.sb-header-m-right .sb-caption { white-space: nowrap; }
+.sb-header-m-right .sb-caption {
+  white-space: nowrap;
+}
 
 .sb-header-m-title {
   flex: 1 1 auto;
@@ -48,20 +53,40 @@ window.COMP_CSS.headerM = `.sb-header-m {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  padding-block: var(--pad-vert-4);
+  /* Glyph ink extends beyond the H6 line box; keep ellipsis without clipping descenders. */
+  /* sb-h6 даёт font-size 24 / line-height 24 по Figma-спеке Header M. */
 }
 
+.sb-header-m.has-subtitle { max-height: none; }
+.sb-header-m.has-subtitle .sb-header-m-left { max-height: none; }
+.sb-header-m-heading { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; gap: var(--gap-vert-s); }
+.sb-header-m-subtitle { color: var(--text-secondary); overflow-wrap: anywhere; }
+
+/* Overflow-menu trigger — generic behavior in context-menu.css/js. */
 .sb-header-m-more { flex-shrink: 0; }
 /* Actions только inline (без menu-only пунктов): на широком контейнере
    More открывал бы пустое меню — прячем, пока зеркала не нужны. */
 .sb-header-m-more.is-menu-only { display: none; }
 .sb-header-m-menu-extra { display: none; }
 
+/* Responsive: when the Header M is narrower than 600 px, hide inline
+   actions and surface them inside the More dropdown. Header M lives in
+   tighter contexts (cards, modals) than Header L, so the breakpoint is
+   smaller. */
 @container (max-width: 600px) {
   .sb-header-m-more.is-menu-only { display: flex; }
   .sb-header-m-action     { display: none; }
   .sb-header-m-menu-extra { display: flex; }
 }
-.sb-header-m-narrow .sb-header-m-menu-extra { display: flex; }`;
+
+/* Popover уносит карточку меню порталом в <body>, где @container выше её уже
+   не достаёт — а зеркала так и остались бы скрытыми, и на узком хедере
+   действие пропало бы совсем (ни inline, ни в меню). Класс на панель вешает
+   sbHeaderMSyncMenu при открытии, померив хедер на месте. */
+.sb-header-m-narrow .sb-header-m-menu-extra {
+  display: flex;
+}`;
 
 // --- HEADER M ---
 // Позиционирование и поведение More-меню держит примитив Popover
@@ -69,18 +94,19 @@ window.COMP_CSS.headerM = `.sb-header-m {
 // содержимое карточки и свой класс на обёртку. Общий список
 // SB_DEMO_MORE_ITEMS живёт в context-menu.js.
 (() => {
-  function mkHeaderM({ slotLeft, title, slotRight, divider = true } = {}) {
+  function mkHeaderM({ slotLeft, title, slotRight, subtitle = '', divider = true } = {}) {
     const hasLeft  = slotLeft  != null && slotLeft  !== false && slotLeft  !== '';
     const hasTitle = title     != null && title     !== false && title     !== '';
     const hasRight = slotRight != null && slotRight !== false && slotRight !== '';
 
     const titleEl = hasTitle ? `<span class="sb-header-m-title sb-h6">${title}</span>` : '';
-    const leftInner = (hasLeft ? slotLeft : '') + titleEl;
+    const heading = subtitle ? `<div class="sb-header-m-heading">${titleEl}<span class="sb-header-m-subtitle sb-body-m">${subtitle}</span></div>` : titleEl;
+    const leftInner = (hasLeft ? slotLeft : '') + heading;
     const left = leftInner ? `<div class="sb-header-m-left">${leftInner}</div>` : '';
     const right = hasRight ? `<div class="sb-header-m-right">${slotRight}</div>` : '';
 
     // Нижний разделитель включён по умолчанию, как у Header L.
-    const cls = 'sb-header-m' + (divider ? ' has-divider' : '');
+    const cls = 'sb-header-m' + (divider ? ' has-divider' : '') + (subtitle ? ' has-subtitle' : '');
     return `<div class="${cls}">${left}${right}</div>`;
   }
 
@@ -158,6 +184,7 @@ window.COMP_CSS.headerM = `.sb-header-m {
         backButton:    false,
         leftSymbol:    'infoPop',  // 'none' | 'infoPop'
         titleText:     'short',
+        subtitle:      false,
         rightStatus:   true,
         iconCount:     '0',  // '0' | '1' | '2'
         actionButton:  false,
@@ -179,6 +206,7 @@ window.COMP_CSS.headerM = `.sb-header-m {
               ], { label: 'Headline' })}
               <div class="pg-toggles">
                 ${pg.toggle('backButton', 'Back button')}
+                ${pg.toggle('subtitle', 'Subtitle')}
               </div>
           `)}
           ${sbPgGroup('Right Slot', `
@@ -265,7 +293,7 @@ window.COMP_CSS.headerM = `.sb-header-m {
           : 'width:1200px;';
         return `<div data-pg-preserve-scroll style="width:100%;overflow-x:auto;padding-bottom:var(--pad-vert-16)">
           <div style="${stageStyle}background:var(--surface-1);padding:var(--pad-vert-16);border-radius:var(--radius-12);box-sizing:border-box">
-            ${mkHeaderM({ slotLeft, title: HM_TITLE[s.titleText], slotRight })}
+            ${mkHeaderM({ slotLeft, title: HM_TITLE[s.titleText], subtitle: s.subtitle ? 'Additional information about this section' : '', slotRight })}
             ${subNavHtml}
             ${toolBarHtml}
           </div>
@@ -273,7 +301,7 @@ window.COMP_CSS.headerM = `.sb-header-m {
       },
       genCode(s) {
         return {
-          html: `<!-- См. js/components/header-m.js — sbMkHeaderM({ slotLeft, title, slotRight }) + опционально sbMkSubNav + sbMkToolBar ниже. -->`,
+          html: `<!-- См. js/components/header-m.js — sbMkHeaderM({ slotLeft, title, subtitle: ${JSON.stringify(s.subtitle ? 'Additional information about this section' : '')}, slotRight }) + опционально sbMkSubNav + sbMkToolBar ниже. -->`,
           css: COMP_CSS.headerM,
         };
       },

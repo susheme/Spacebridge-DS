@@ -7,7 +7,10 @@
 // ═══════════════════════════════════════
 //  ZONE F: RENDER & INIT
 // ═══════════════════════════════════════
+let pageDisposer = null;
 function renderPage(id) {
+  SB_PG.disposeAll();
+  if (pageDisposer) { pageDisposer(); pageDisposer = null; }
   _exBoxId = 0;
   Object.keys(_exBoxInitial).forEach(k => delete _exBoxInitial[k]);
   const content = document.getElementById('content');
@@ -15,7 +18,10 @@ function renderPage(id) {
     if (SB_REGISTRY[id]) {
       content.innerHTML = renderComponentPage(id);
       if (SB_REGISTRY[id].playground) SB_PG.render(id);
-      if (SB_REGISTRY[id].onMount) SB_REGISTRY[id].onMount();
+      if (SB_REGISTRY[id].onMount) {
+        const cleanup = SB_REGISTRY[id].onMount();
+        if (typeof cleanup === 'function') pageDisposer = cleanup;
+      }
     } else {
       let label = id;
       NAV.forEach(g => sbNavItems(g).forEach(i => { if (i.id === id) label = i.label; }));

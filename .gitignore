@@ -13,6 +13,7 @@
 
 # Local archives / one-off scripts
 *.zip
+!downloads/spacebridge-wave-background-*.zip
 *.pyc
 __pycache__/
 

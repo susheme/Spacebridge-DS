@@ -2,10 +2,10 @@
 
 > Side Navigation в Spacebridge DS = два типа (Side Menu / Side Bar) в одном компоненте через variant
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-12-02), между маркерами руками не править -->
 **Факты из кода:**
 - Файлы: `js/components/side-navigation.js` (996 строк) + `css/components/side-navigation.css` (447 строк)
-- Load order: 49/54 в `index.html`
+- Load order: 49/57 в `index.html`
 - Deps: `buttons`, `chevron`, `counters`, `context-menu`, `section-header` (см. `js/_index.js`)
 - Используют его: никто
 - Public API: `sbSideNavRow`, `sbMkSideNav`

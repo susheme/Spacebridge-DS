@@ -420,6 +420,14 @@
   --content-max-width: 2000px;
   --content-min-width: 392px;
 
+
+  /* ───────── НОВОЕ ИЗ FIGMA ─────────
+     Появилось в экспорте и добавлено генератором. Перенеси в подходящую
+     секцию выше — расположение строк он не трогает. */
+  --fieldset-login-max-height: 640px;
+  --fieldset-login-max-width: 384px;
+  --fieldset-login-min-height: 320px;
+  --fieldset-login-min-width: 320px;
 }
 
 /* Color tokens injected by COLOR_TOKENS script in <head> — не редактируй здесь */

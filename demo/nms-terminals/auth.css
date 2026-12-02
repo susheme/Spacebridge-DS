@@ -1,0 +1,6 @@
+/* NMS owns page placement; the DS Form Login owns the form composition. */
+.nms-auth-main{flex:1;min-height:0;overflow:auto;display:flex}
+.nms-auth-page{display:flex;justify-content:center;align-items:center;min-height:100%;min-width:0;padding-block:var(--pad-vert-32)}
+.nms-auth-page .sb-form-login{margin-block:auto;width:100%;min-width:min(var(--fieldset-login-min-width),100%)}
+.nms-auth-top .sb-nav-bar-center{min-width:0}
+

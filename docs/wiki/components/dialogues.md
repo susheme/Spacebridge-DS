@@ -2,10 +2,10 @@
 
 > Два типа с одной разметкой: alert информирует (OK, alertdialog, Esc выключен), confirm просит решение (OK/Cancel, dialog, Esc = Cancel → false). Хелперы sbShowAlert/sbShowConfirm/sbShowPrompt — промисы (prompt: string|null).
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-12-02), между маркерами руками не править -->
 **Факты из кода:**
 - Файлы: `js/components/dialogues.js` (498 строк) + `css/components/dialogues.css` (68 строк)
-- Load order: 53/54 в `index.html`
+- Load order: 53/57 в `index.html`
 - Deps: `badge`, `action-bar`, `overlay`, `checkbox`, `buttons`, `input` (см. `js/_index.js`)
 - Используют его: никто
 - Public API: `sbMkDialogue`, `sbShowAlert`, `sbShowConfirm`, `sbShowPrompt`

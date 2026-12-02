@@ -1,0 +1,57 @@
+name: Publish DS release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - CHANGELOG.md
+      - effects/wave-background/**
+      - downloads/**
+      - pkg/**
+      - tools/package-wave-background.py
+      - .github/workflows/release-ds.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ds-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Verify the portable bundle and release version
+        run: |
+          python3 tools/package-wave-background.py --check
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          version = re.search(r'id="dsVersionBadge"[^>]*data-version="v([\d.]+)"', Path('index.html').read_text()).group(1)
+          assert json.loads(Path('pkg/package.json').read_text())['version'] == version
+          text = Path('CHANGELOG.md').read_text().split('## [' + version + ']')[1].split('\n## [')[0]
+          Path('/tmp/ds-release-notes.md').write_text('## Spacebridge DS ' + version + '\n\n' + text.split('\n', 1)[1])
+          with open(os.environ['GITHUB_ENV'], 'a') as output:
+              output.write('DS_VERSION=' + version + '\n')
+          PY
+      - name: Package styles and publish the versioned assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          npm pack ./pkg --pack-destination downloads
+          if gh release view "v${DS_VERSION}" >/dev/null 2>&1; then
+            echo "Release v${DS_VERSION} already exists; its assets remain unchanged."
+            exit 0
+          fi
+          gh release create "v${DS_VERSION}" \
+            "downloads/spacebridge-wave-background-${DS_VERSION}.zip" \
+            "downloads/spacebridge-wave-background-${DS_VERSION}.zip.sha256" \
+            "downloads/spacebridge-ds-styles-${DS_VERSION}.tgz" \
+            --target "$GITHUB_SHA" \
+            --title "Spacebridge DS ${DS_VERSION}" \
+            --notes-file /tmp/ds-release-notes.md

@@ -55,3 +55,14 @@ DPM Cards use the default DS appearance, including Shadow-S. Do not pass border:
 ## Dynamic content motion
 
 When adding/removing rows, rules, inline editors, template panels, tree branches or form feedback, preserve the user's scroll position, draft and focus. Animate both entry and exit, including the occupied layout space; do not remove the old content before its exit can run. Animate only affected content, not the entire page. Existing DS overlays/menus retain their native transitions. Support rapid reversals and prefers-reduced-motion, with no stale snapshots, duplicate IDs or interactive departing controls. Focus new fields with preventScroll, then reveal them with the smallest necessary scroll after expansion. Verify first/last item, populated/empty state, opening/closing, repeated clicks and mobile in the browser. Section Headers keep the DS height even with actions; never lift height constraints to accommodate buttons.
+
+## Compact dropdown labels
+
+Avatar and other compact dropdowns use short action or destination labels (for example, `About` and `Log out`), without explanatory sentences or connection-status metadata. Use native DS Context Menu cells and Popover geometry, as in the language dropdown. Put explanations in the destination view or Info Footer; do not widen the menu to fit them.
+
+
+Continuous decorative animation must be reviewed over time, including a full
+loop and hover-boundary crossings. Check frame sequences for flashing and
+repeated state toggles. A static screenshot, changing coordinates, or passing
+structural tests does not establish smooth animation. State the tested browser
+and do not claim cross-browser verification without evidence.

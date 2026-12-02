@@ -295,6 +295,13 @@
   --textarea-max-width: 956px;
   --textarea-max-height: 720px;
 
+  /* ───────── FIELDSET ───────── */
+  /* Figma Dimensions/Fieldset */
+  --fieldset-min-width: 320px;
+  --fieldset-max-width: 1024px;
+  --fieldset-min-height: 320px;
+  --fieldset-max-height: 800px;
+
   /* ───────── STATUS TEXT (Badge-Status) ───────── */
   /* Figma Dimensions-DS/Status-Text */
   --status-text-min-width: 40px;
@@ -418,6 +425,15 @@
      секцию выше — расположение строк он не трогает. */
   --content-max-width: 2000px;
   --content-min-width: 392px;
+
+
+  /* ───────── НОВОЕ ИЗ FIGMA ─────────
+     Появилось в экспорте и добавлено генератором. Перенеси в подходящую
+     секцию выше — расположение строк он не трогает. */
+  --fieldset-login-max-height: 640px;
+  --fieldset-login-max-width: 384px;
+  --fieldset-login-min-height: 320px;
+  --fieldset-login-min-width: 320px;
 }
 
 /* Color tokens injected by COLOR_TOKENS script in <head> — не редактируй здесь */
@@ -434,6 +450,7 @@
     --content-max-width: 3000px;
     --content-max-width-text: 720px;
     --content-min-width: 800px;
+    --fieldset-max-width: 1280px;
     --gap-horiz-lg: 24px;
     --gap-horiz-m: 16px;
     --gap-horiz-s: 8px;
@@ -525,6 +542,10 @@
   --primary: #017BFF;
   --secondary: #295AA3;
   --tertiary: #13273F;
+  /* Gold Gradient */
+  --gold-light: #FFE998;
+  --gold-deep: #57370D;
+  --gradient-gold: linear-gradient(90deg, var(--gold-light), var(--gold-deep));
   /* Background */
   --background: #FFFFFF;
   --surface-1: #F5F6F7;
@@ -561,6 +582,10 @@
   --primary: #0A84FF;
   --secondary: #4A9EFF;
   --tertiary: #1C3A5C;
+  /* Gold Gradient */
+  --gold-light: #FFE998;
+  --gold-deep: #57370D;
+  --gradient-gold: linear-gradient(90deg, var(--gold-light), var(--gold-deep));
   /* Background */
   --background: #0D1117;
   --surface-1: #141C29;
@@ -1033,9 +1058,10 @@ input[type="checkbox"].sb-checkbox:checked::after {
 .sb-btn-mini svg { width: 16px; height: 16px; }
 
 /* ── Icon-only (square: width = height) ── */
-.sb-btn-icon   { min-width: unset; width: var(--btn-primary-min-height); padding: 0; }
+.sb-btn-icon   { flex: 0 0 auto; min-width: unset; width: var(--btn-primary-min-height); padding: 0; }
 /* Icon-Only Small — 24×24, radius-4, padding 4/2, gap 0 (Figma Buttons-Rounded-S) */
-.sb-btn-icon.sb-btn-sm {
+.sb-btn-icon.sb-btn-sm,
+.sb-btn-icon.sb-btn-mini {
   width: var(--btn-rounded-max-width-s);
   min-width: var(--btn-rounded-min-width-s);
   max-width: var(--btn-rounded-max-width-s);
@@ -1687,7 +1713,7 @@ input[type="checkbox"].sb-checkbox:checked::after {
 .sb-tf {
   display: flex; align-items: center; justify-content: space-between;
   height: var(--text-field-height-l); min-width: var(--text-field-min-width); max-width: var(--text-field-max-width);
-  border-radius: var(--radius-2); border: var(--border-width-1-5) solid var(--border);
+  border-radius: var(--radius-4); border: var(--border-width-1-5) solid var(--border);
   background: var(--surface-1);
   overflow: hidden; padding-left: var(--pad-horiz-8);
   transition: border-color 0.15s, background 0.15s;
@@ -1705,8 +1731,7 @@ input[type="checkbox"].sb-checkbox:checked::after {
   padding: 0 var(--pad-horiz-8);
   display: flex; align-items: center; justify-content: flex-end; gap: var(--gap-horiz-s);
   background: var(--surface-1);
-  border-left: var(--border-width-1-5) solid var(--border);
-  border-radius: 0 2px 2px 0;
+  border-radius: 0 var(--radius-4) var(--radius-4) 0;
   transition: border-color 0.15s, background 0.15s;
 }
 .sb-tf-title {
@@ -1719,37 +1744,36 @@ input[type="checkbox"].sb-checkbox:checked::after {
   background: var(--background); border-color: var(--primary);
 }
 .sb-tf.selected .sb-tf-right,
-.sb-tf:focus-within .sb-tf-right { border-left-color: var(--primary); background: var(--background); }
+.sb-tf:focus-within .sb-tf-right { background: var(--background); }
 /* Critical */
 .sb-tf.critical { background: var(--background); border-color: var(--error); }
-.sb-tf.critical .sb-tf-right { border-left-color: var(--error); background: var(--background); }
+.sb-tf.critical .sb-tf-right { background: var(--background); }
 .sb-tf.critical .sb-tf-title { color: var(--error); }
 /* Disabled */
-.sb-tf.disabled { pointer-events: none; cursor: not-allowed; }
+.sb-tf.disabled { border-color: var(--border-soft); pointer-events: none; cursor: not-allowed; }
 .sb-tf.disabled .sb-tf-input,
 .sb-tf.disabled .sb-tf-title { color: var(--border); }
 .sb-tf.disabled .sb-tf-right { background: var(--surface-1); }
 /* Read Only */
 .sb-tf.read-only { border-color: transparent; pointer-events: none; }
 .sb-tf.read-only .sb-tf-input { caret-color: transparent; }
-.sb-tf.read-only .sb-tf-right { border-left-color: transparent; }
 /* Line View */
 .sb-tf.line-view {
   background: transparent; border: none; border-radius: 0;
   border-bottom: var(--border-width-1-5) solid var(--border); padding-left: 0;
 }
-.sb-tf.line-view .sb-tf-right { background: transparent; border-left-color: var(--border); }
+.sb-tf.line-view .sb-tf-right { background: transparent; }
 .sb-tf.line-view.selected, .sb-tf.line-view:focus-within { background: transparent; border-bottom-color: var(--primary); }
-.sb-tf.line-view.selected .sb-tf-right, .sb-tf.line-view:focus-within .sb-tf-right { background: transparent; border-left-color: var(--primary); }
+.sb-tf.line-view.selected .sb-tf-right, .sb-tf.line-view:focus-within .sb-tf-right { background: transparent; }
 .sb-tf.line-view.critical { background: transparent; border-bottom-color: var(--error); }
 .sb-tf.line-view.critical .sb-tf-right { background: transparent; }
 .sb-tf.line-view.disabled .sb-tf-right { background: transparent; }
-.sb-tf.line-view.read-only .sb-tf-right { border-left-color: transparent; }
+.sb-tf.line-view.disabled { border-bottom-color: var(--border-soft); }
 /* --- [/SYNC:input-field] --- */
 
 /* --- [SYNC:input-field-wrap] Input Field Wrap --- */
 .sb-field { display: flex; flex-direction: column; width: 100%; }
-.sb-field-label { font-size: var(--body-font-size-l); font-weight: var(--font-weight-semibold); line-height: var(--headline-line-height-22); color: var(--text-tertiary); margin-bottom: 4px; }
+.sb-field-label { font-size: var(--title-font-size-s); font-weight: var(--font-weight-bold); line-height: var(--title-line-height-s); letter-spacing: var(--letter-spacing); color: var(--text-tertiary); margin-bottom: var(--gap-vert-s); }
 .sb-field-sub { font-size: var(--body-font-size-s); font-weight: var(--font-weight-regular); line-height: var(--link-line-height); color: var(--text-secondary); margin-top: 8px; }
 .sb-field-sub--error { color: var(--error); }
 .sb-field-desc { font-size: var(--body-font-size-m); font-weight: var(--font-weight-regular); line-height: var(--body-line-height); color: var(--text-secondary); margin-top: 4px; }
@@ -2209,7 +2233,7 @@ input[type="checkbox"].sb-checkbox:checked::after {
   max-width: var(--textarea-max-width);
   min-height: var(--textarea-min-height);
   max-height: var(--textarea-max-height);
-  border-radius: var(--radius-2);
+  border-radius: var(--radius-4);
   border: var(--border-width-1-5) solid var(--border);
   background: var(--surface-1);
   transition: border-color 0.15s, background 0.15s;
@@ -2266,7 +2290,7 @@ input[type="checkbox"].sb-checkbox:checked::after {
   border-color: var(--error);
 }
 /* Disabled */
-.sb-ta.disabled { pointer-events: none; }
+.sb-ta.disabled { border-color: var(--border-soft); pointer-events: none; }
 .sb-ta.disabled .sb-ta-input { color: var(--border); }
 .sb-ta.disabled .sb-ta-input::placeholder { color: var(--border); }
 .sb-ta.disabled::after {
@@ -2286,7 +2310,7 @@ input[type="checkbox"].sb-checkbox:checked::after {
 .sb-pw {
   display: flex; align-items: center; justify-content: space-between;
   height: var(--text-field-height-l); min-width: var(--text-field-min-width); max-width: var(--text-field-max-width);
-  border-radius: var(--radius-2); border: var(--border-width-1-5) solid var(--border);
+  border-radius: var(--radius-4); border: var(--border-width-1-5) solid var(--border);
   background: var(--surface-1); overflow: hidden; padding-left: var(--pad-horiz-8);
   transition: border-color 0.15s, background 0.15s;
 }
@@ -2305,10 +2329,6 @@ input[type="checkbox"].sb-checkbox:checked::after {
 .sb-pw-right {
   flex-shrink: 0; height: 100%; padding: 0 var(--pad-horiz-8);
   display: flex; align-items: center;
-  background: var(--background);
-  border-left: var(--border-width-1-5) solid var(--border);
-  border-radius: 0 2px 2px 0;
-  transition: border-color 0.15s, background 0.15s;
 }
 .sb-pw-toggle {
   background: none; border: none; cursor: pointer;
@@ -2317,22 +2337,17 @@ input[type="checkbox"].sb-checkbox:checked::after {
 }
 /* Selected / Focus */
 .sb-pw.selected, .sb-pw:focus-within { background: var(--background); border-color: var(--primary); }
-.sb-pw.selected .sb-pw-right,
-.sb-pw:focus-within .sb-pw-right { border-left-color: var(--primary); background: var(--background); }
 /* Critical */
 .sb-pw.critical { background: var(--background); border-color: var(--error); }
-.sb-pw.critical .sb-pw-right { border-left-color: var(--error); background: var(--background); }
 .sb-pw.critical .sb-pw-lock,
 .sb-pw.critical .sb-pw-toggle { color: var(--error); }
 /* Disabled */
-.sb-pw.disabled { pointer-events: none; }
+.sb-pw.disabled { border-color: var(--border-soft); pointer-events: none; }
 .sb-pw.disabled .sb-pw-input { color: var(--border); }
 .sb-pw.disabled .sb-pw-lock,
 .sb-pw.disabled .sb-pw-toggle { color: var(--border); }
-.sb-pw.disabled .sb-pw-right { background: var(--surface-1); }
 /* Read Only */
 .sb-pw.read-only { border-color: transparent; pointer-events: none; }
-.sb-pw.read-only .sb-pw-right { border-left-color: transparent; }
 /* --- [/SYNC:password] --- */
 
 
@@ -2341,7 +2356,7 @@ input[type="checkbox"].sb-checkbox:checked::after {
 .sb-sel {
   display: flex; align-items: center;
   height: var(--text-field-height-l); min-width: var(--text-field-min-width); max-width: var(--text-field-max-width);
-  border-radius: var(--radius-2); border: var(--border-width-1-5) solid var(--border);
+  border-radius: var(--radius-4); border: var(--border-width-1-5) solid var(--border);
   background: var(--surface-1); overflow: hidden;
   transition: border-color 0.15s, background 0.15s;
 }
@@ -2355,9 +2370,7 @@ input[type="checkbox"].sb-checkbox:checked::after {
 .sb-sel-right {
   flex-shrink: 0; height: 100%; padding: var(--pad-vert-4) var(--pad-horiz-8);
   display: flex; align-items: center; justify-content: center;
-  background: var(--background);
-  border-left: var(--border-width-1-5) solid var(--border);
-  border-radius: 0 2px 2px 0;
+  border-radius: 0 var(--radius-4) var(--radius-4) 0;
   transition: border-color 0.15s, background 0.15s;
 }
 /* Row wrapper: icon + sel + button */
@@ -2371,20 +2384,16 @@ input[type="checkbox"].sb-checkbox:checked::after {
   color: var(--primary);
 }
 /* States */
-.sb-sel.selected { background: var(--background); border-color: var(--primary); }
-.sb-sel.selected .sb-sel-right { border-left-color: var(--primary); background: var(--background); }
+.sb-sel.selected, .sb-sel:focus-within { background: var(--background); border-color: var(--primary); }
 .sb-sel.critical { background: var(--background); border-color: var(--error); }
-.sb-sel.critical .sb-sel-right { border-left-color: var(--error); background: var(--background); }
-.sb-sel.disabled { pointer-events: none; }
+.sb-sel.disabled { border-color: var(--border-soft); pointer-events: none; cursor: not-allowed; }
 .sb-sel.disabled .sb-sel-val { color: var(--border); }
-.sb-sel.disabled .sb-sel-right { background: var(--surface-1); }
 .sb-sel.disabled .sb-chevron { color: var(--border); }
 .sb-sel.placeholder .sb-sel-val { color: var(--text-secondary); }
 /* Disabled selector → disabled sibling add button */
 .sb-sel.disabled ~ .sb-sel-btn-add { pointer-events: none; color: var(--border); }
 /* Open state */
-.sb-sel.open { border-color: var(--primary); }
-.sb-sel.open .sb-sel-right { border-left-color: var(--primary); }
+.sb-sel.open { background: var(--background); border-color: var(--primary); }
 .sb-sel.open .sb-chevron { transform: rotate(180deg); }
 /* Live dropdown — обёртка Popover'а вокруг поля (wrapCls: sb-sel-pop).
    Примитив держит на .sb-popover-wrap inline-flex + flex-shrink: 0 (якорь в
@@ -2404,9 +2413,13 @@ input[type="checkbox"].sb-checkbox:checked::after {
 .sb-sel-row > .sb-sel-pop { flex: 1 1 auto; }
 /* Пока панель открыта, обёртка носит .is-open (контракт Popover) — поле
    держит открытый вид: рамка primary и развёрнутый шеврон. */
-.sb-sel-pop.is-open .sb-sel { border-color: var(--primary); }
-.sb-sel-pop.is-open .sb-sel-right { border-left-color: var(--primary); }
+.sb-sel-pop.is-open .sb-sel { background: var(--background); border-color: var(--primary); }
 .sb-sel-pop.is-open .sb-chevron { transform: rotate(180deg); }
+/* Popover matchWidth supplies the anchor width as inline min-width.
+   A zero preferred width prevents option text from widening that measure. */
+.sb-popover.sb-sel-panel { width: 0; }
+.sb-sel-panel > .sb-ctx-card { display: flex; width: 100%; min-width: 0; box-sizing: border-box; }
+.sb-sel-panel .sb-ctx-cell { min-width: 0; }
 /* --- [/SYNC:selector] --- */
 
 
@@ -2610,6 +2623,21 @@ input[type="checkbox"].sb-checkbox:checked::after {
   top: 50%;
   transform: translateY(-50%) rotate(-90deg);
 }
+/* Top-layer tooltip: fixed coordinates are measured from its trigger.
+   Reset native popover defaults and the placement transforms above. */
+.sb-tooltip-wrap > .sb-tooltip[data-floating] {
+  position: fixed;
+  overflow: visible;
+  inset: auto;
+  margin: 0;
+  border: none;
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+  max-width: min(192px, calc(100vw - 16px));
+}
+.sb-tooltip-wrap.is-managed > .sb-tooltip:not([data-floating]) { opacity: 0; visibility: hidden; }
 /* --- [/SYNC:tooltips] --- */
 
 
@@ -4173,6 +4201,50 @@ a.sb-breadcrumb-item:hover { color: var(--text-tertiary); }
 /* --- [/SYNC:pagination] --- */
 
 
+/* ── components/datepicker.css ─────────────────────────────── */
+/* --- [SYNC:datepicker] Datepicker --- */
+.sb-datepicker-calendar {
+  padding: var(--pad-vert-16) var(--pad-horiz-16);
+  border: var(--border-width-1) solid var(--border);
+  border-radius: var(--radius-8);
+  background: var(--background);
+  color: var(--text-primary);
+  width: calc(var(--text-field-min-width) * 2 + var(--btn-rounded-max-width-s) * 2 + var(--gap-horiz-xs) * 3 + var(--pad-horiz-16) * 2);
+  max-width: 100%;
+}
+.sb-datepicker-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-horiz-xs);
+  margin-bottom: var(--gap-vert-s);
+}
+.sb-datepicker-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--gap-horiz-xxs);
+}
+.sb-datepicker-weekday {
+  text-align: center;
+  color: var(--text-secondary);
+}
+.sb-datepicker-select { flex: 1; min-width: 0; }
+.sb-datepicker-select .sb-sel-pop,
+.sb-datepicker-select .sb-sel { min-width: 0; width: 100%; }
+.sb-datepicker-day.sb-btn { min-width: 0; justify-self: center; }
+.sb-datepicker-day.sb-btn-text { color: var(--text-primary); }
+.sb-datepicker-weekday { padding: var(--pad-vert-8) var(--pad-horiz-0); color: var(--text-primary); }
+.sb-datepicker-weekday.is-weekend,
+.sb-datepicker-day.sb-btn-text.is-weekend { color: var(--info); }
+.sb-datepicker-day.sb-btn-text.is-outside { color: var(--text-secondary); }
+.sb-datepicker-menu .sb-ctx-card { max-height: calc(var(--text-field-height-l) * 6); overflow-y: auto; overscroll-behavior: contain; }
+.sb-datepicker-select input[aria-invalid="true"] { color: var(--error); }
+/* The existing Context Card owns the popup surface and shadow. */
+.sb-datepicker-popup-card.sb-ctx-card { padding: var(--pad-vert-0) var(--pad-horiz-0); gap: var(--gap-vert-0); min-width: 0; max-width: 100%; }
+.sb-datepicker-popup-card > .sb-datepicker-calendar { border: none; border-radius: inherit; }
+/* --- [/SYNC:datepicker] --- */
+
+
 /* ── components/table-footer.css ─────────────────────────────── */
 /* --- [SYNC:table-footer] Table Footer ---
    Универсальная нижняя полоса для Table (позже — и для List). Три слота:
@@ -4676,6 +4748,13 @@ a.sb-breadcrumb-item:hover { color: var(--text-tertiary); }
      media query. Дублируем правила для обоих случаев (CSS не позволяет
      OR'ить media query с обычным селектором). */
 }
+.sb-sub-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-horiz-s);
+  padding: var(--pad-vert-8) 0;
+}
+.sb-sub-nav-slot-right:has(.sb-sub-nav-actions) { align-self: center; }
 .sb-sub-nav.tablet {
   min-height: 58px;
   max-height: 114px;
@@ -5036,6 +5115,7 @@ a.sb-breadcrumb-item:hover { color: var(--text-tertiary); }
   align-items: center;
   gap: var(--gap-vert-xxs);
   border-radius: var(--radius-12) var(--radius-12) 0 0;
+  border-bottom: var(--border-width-1) solid var(--border-soft);
   background: var(--background);
 }
 
@@ -5360,6 +5440,7 @@ a.sb-breadcrumb-item:hover { color: var(--text-tertiary); }
   align-items: flex-start;
   gap: var(--gap-horiz-0);
   border-radius: var(--radius-16) var(--radius-16) 0 0;
+  border-bottom: var(--border-width-1) solid var(--border-soft);
   background: var(--background);
   /* Container queries — Header S может реагировать на свою ширину
      для коллапса inline-actions в overflow-menu. */
@@ -5487,7 +5568,6 @@ a.sb-breadcrumb-item:hover { color: var(--text-tertiary); }
   justify-content: center;
   align-items: center;
   gap: var(--gap-vert-s);
-  border-bottom: var(--border-width-1) solid var(--border-soft);
   background: var(--background);
 }
 /* В Header S sub-nav слоте Tab Bar должен заполнять Header S по ширине.
@@ -5533,7 +5613,7 @@ a.sb-breadcrumb-item:hover { color: var(--text-tertiary); }
   /* Enables @container queries below — Header M reacts to its own width. */
   container-type: inline-size;
 }
-/* divider — опциональный нижний бордер (separator). Toggled через sbMkHeaderM({divider:true}). */
+/* Нижний разделитель включён по умолчанию в sbMkHeaderM. */
 .sb-header-m.has-divider { border-bottom: var(--border-width-1) solid var(--border-soft); }
 
 .sb-header-m-left,
@@ -5567,8 +5647,15 @@ a.sb-breadcrumb-item:hover { color: var(--text-tertiary); }
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  padding-block: var(--pad-vert-4);
+  /* Glyph ink extends beyond the H6 line box; keep ellipsis without clipping descenders. */
   /* sb-h6 даёт font-size 24 / line-height 24 по Figma-спеке Header M. */
 }
+
+.sb-header-m.has-subtitle { max-height: none; }
+.sb-header-m.has-subtitle .sb-header-m-left { max-height: none; }
+.sb-header-m-heading { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; gap: var(--gap-vert-s); }
+.sb-header-m-subtitle { color: var(--text-secondary); overflow-wrap: anywhere; }
 
 /* Overflow-menu trigger — generic behavior in context-menu.css/js. */
 .sb-header-m-more { flex-shrink: 0; }
@@ -6405,6 +6492,153 @@ a.sb-breadcrumb-item:hover { color: var(--text-tertiary); }
 }
 .sb-card-stat-value { color: var(--text-primary); }
 /* --- [/SYNC:cards] --- */
+
+
+/* ── components/fieldsets.css ─────────────────────────────── */
+/* --- [SYNC:fieldsets] Fieldsets — One Line View --- */
+.sb-fieldset {
+  display: inline-flex;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--fieldset-max-height);
+  min-width: var(--fieldset-min-width);
+  max-width: var(--fieldset-max-width);
+  min-height: var(--fieldset-min-height);
+  max-height: var(--fieldset-max-height);
+  padding: var(--pad-vert-0) var(--pad-horiz-16) var(--pad-vert-16);
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-vert-m);
+  border-radius: var(--radius-16);
+  background: var(--background);
+  box-shadow: 0 10px 20px 0 var(--shadow-overlay);
+}
+.sb-fieldset:has(> .sb-action-bar) { padding-bottom: var(--pad-vert-0); }
+.sb-fieldset > .sb-header-l,
+.sb-fieldset > .sb-header-m,
+.sb-fieldset > .sb-action-bar {
+  flex-shrink: 0;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+}
+.sb-fieldset > .sb-header-l,
+.sb-fieldset > .sb-header-m { padding-inline: var(--pad-horiz-0); }
+.sb-fieldset-body {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+/* Section layout responds to the form width, including inside an overlay. */
+.sb-fieldset-body { container-type: inline-size; }
+.sb-fieldset-sections { display: flex; flex-direction: column; gap: var(--gap-vert-m); }
+.sb-fieldset-section { display: flex; flex-direction: column; align-items: stretch; gap: var(--gap-horiz-m); padding: 0; }
+.sb-fieldset-section-heading { min-width: 0; }
+.sb-fieldset-section-heading > .sb-section-header { min-width: 0; max-width: none; }
+.sb-fieldset-description { display: block; padding: var(--pad-vert-8) var(--pad-horiz-8) 0; color: var(--text-secondary); }
+.sb-fieldset-section-content {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gap-horiz-m);
+  min-width: 0;
+  padding: var(--pad-vert-16) var(--pad-horiz-16);
+  border: var(--border-width-2) solid var(--border-soft);
+  border-radius: var(--radius-8);
+}
+.sb-fieldset-section-content > * { width: 100%; min-width: 0; }
+.sb-fieldset-section-content .sb-field { min-width: 0; max-width: var(--text-field-max-width); }
+.sb-fieldset-section-content .sb-tf, .sb-fieldset-section-content .sb-sel { width: 100%; max-width: var(--text-field-max-width); }
+.sb-fieldset-two-line .sb-fieldset-section { flex-direction: row; align-items: flex-start; }
+.sb-fieldset-two-line .sb-fieldset-section-heading { flex: 1 1 268px; }
+.sb-fieldset-two-line .sb-fieldset-section-content { width: 516px; flex: 2 1 516px; }
+@container (max-width: 640px) {
+  .sb-fieldset-two-line .sb-fieldset-section { flex-direction: column; align-items: stretch; }
+  .sb-fieldset-two-line .sb-fieldset-section-heading,
+  .sb-fieldset-two-line .sb-fieldset-section-content { flex: none; width: 100%; }
+}
+/* Horizontal field labels share the row evenly with the control. */
+.sb-fieldset-section-content .sb-field.two-row { max-width: none; align-items: center; }
+.sb-fieldset-section-content .sb-field.two-row > .sb-field-left { flex: 1; width: auto; min-width: 0; padding-top: 0; }
+.sb-fieldset-section-content .sb-field.two-row > .sb-field-right { flex: 1; }
+@container (max-width: 360px) {
+  .sb-fieldset-section-content .sb-field.two-row { flex-direction: column; align-items: stretch; }
+  .sb-fieldset-section-content .sb-field.two-row > .sb-field-left,
+  .sb-fieldset-section-content .sb-field.two-row > .sb-field-right { flex: none; width: 100%; }
+}
+/* --- [/SYNC:fieldsets] --- */
+
+
+/* ── components/form-login.css ─────────────────────────────── */
+/* --- [SYNC:formLogin] Form Login — Fieldset composition --- */
+.sb-form-login {
+  width: var(--fieldset-login-max-width);
+  min-width: var(--fieldset-login-min-width);
+  max-width: var(--fieldset-login-max-width);
+  margin: 0;
+}
+.sb-form-login > .sb-fieldset {
+  width: 100%;
+  min-width: 0;
+  max-width: var(--fieldset-login-max-width);
+  height: auto;
+  min-height: var(--fieldset-min-height);
+  max-height: var(--fieldset-max-height);
+  padding: var(--pad-vert-0) var(--pad-horiz-16);
+  align-items: flex-start;
+  gap: var(--gap-vert-m);
+}
+.sb-form-login .sb-fieldset-body { scrollbar-gutter: auto; }
+.sb-form-login-fields { display: flex; flex-direction: column; gap: var(--gap-vert-m); }
+.sb-form-login-caption { color: var(--text-secondary); margin-bottom: var(--gap-vert-m); }
+.sb-form-login .sb-tf, .sb-form-login .sb-pw { width: 100%; min-width: 0; }
+.sb-form-login-required { color: var(--error); }
+.sb-form-login > .sb-fieldset > .sb-action-bar { padding-inline: var(--pad-horiz-0); }
+.sb-form-login-recovery { display: flex; align-items: center; gap: var(--gap-horiz-s); color: var(--primary); }
+.sb-form-login-recovery svg { display: block; }
+.sb-form-login .sb-field-sub { display: grid; grid-template-rows: 0fr; opacity: 0; margin-top: 0; transition: grid-template-rows .18s ease, opacity .18s ease, margin-top .18s ease; }
+.sb-form-login .sb-field-sub > span { min-height: 0; overflow: hidden; }
+.sb-form-login .sb-field-sub.is-visible { grid-template-rows: 1fr; opacity: 1; margin-top: var(--gap-vert-s); }
+.sb-form-login-feedback { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .18s ease, opacity .18s ease, visibility .18s; }
+.sb-form-login-feedback-inner { min-height: 0; overflow: hidden; }
+.sb-form-login-feedback .sb-notif-bar { margin-top: var(--gap-vert-m); }
+.sb-form-login-feedback.is-visible { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+.sb-form-login-recovery { margin-top: var(--gap-vert-m); }
+@media (prefers-reduced-motion: reduce) {
+  .sb-form-login-feedback, .sb-form-login .sb-field-sub { transition: none; }
+}
+/* --- [/SYNC:formLogin] --- */
+
+
+/* ── components/wave-background.css ─────────────────────────────── */
+/* Documentation stage only. The reusable effect lives in effects/wave-background/. */
+/* --- [SYNC:waveBackground] Wave Background documentation --- */
+.sb-wave-demo {
+  width: 100%;
+  height: clamp(320px, 52vw, 520px);
+  background: var(--surface-1);
+  border-radius: var(--radius-12);
+}
+.sb-wave-demo-content {
+  height: 100%;
+  padding: var(--pad-vert-32) var(--pad-horiz-24);
+  text-align: center;
+  color: var(--text-tertiary);
+  pointer-events: none;
+}
+.sb-wave-demo-content p { max-width: 32ch; color: var(--text-secondary); }
+.sb-wave-overview {
+  width: 100%;
+  height: 180px;
+  background: var(--surface-1);
+  border-radius: var(--radius-12);
+  margin-bottom: var(--gap-vert-m);
+}
+/* --- [/SYNC:waveBackground] --- */
 
 
 /* ── components/side-panel.css ─────────────────────────────── */

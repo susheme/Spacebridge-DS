@@ -48,8 +48,15 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  padding-block: var(--pad-vert-4);
+  /* Glyph ink extends beyond the H6 line box; keep ellipsis without clipping descenders. */
   /* sb-h6 даёт font-size 24 / line-height 24 по Figma-спеке Header M. */
 }
+
+.sb-header-m.has-subtitle { max-height: none; }
+.sb-header-m.has-subtitle .sb-header-m-left { max-height: none; }
+.sb-header-m-heading { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; gap: var(--gap-vert-s); }
+.sb-header-m-subtitle { color: var(--text-secondary); overflow-wrap: anywhere; }
 
 /* Overflow-menu trigger — generic behavior in context-menu.css/js. */
 .sb-header-m-more { flex-shrink: 0; }

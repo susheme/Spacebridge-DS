@@ -2,10 +2,10 @@
 
 > Tooltips — скелет; заметки заполняются по ходу работы.
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-12-02), между маркерами руками не править -->
 **Факты из кода:**
-- Файлы: `js/components/tooltips.js` (257 строк) + `css/components/tooltips.css` (127 строк)
-- Load order: 22/54 в `index.html`
+- Файлы: `js/components/tooltips.js` (323 строк) + `css/components/tooltips.css` (142 строк)
+- Load order: 22/57 в `index.html`
 - Deps: `status` (см. `js/_index.js`)
 - Используют его: никто
 - Public API: `sbMkTooltip`, `sbTipToggle`

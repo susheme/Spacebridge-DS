@@ -2,11 +2,11 @@
 
 > Sub Nav — скелет; заметки заполняются по ходу работы.
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-12-02), между маркерами руками не править -->
 **Факты из кода:**
-- Файлы: `js/components/sub-nav.js` (366 строк) + `css/components/sub-nav.css` (201 строк)
-- Load order: 43/54 в `index.html`
-- Deps: `segment-menu`, `led-panel` (см. `js/_index.js`)
+- Файлы: `js/components/sub-nav.js` (454 строк) + `css/components/sub-nav.css` (208 строк)
+- Load order: 43/57 в `index.html`
+- Deps: `segment-menu`, `led-panel`, `tab-bar`, `buttons` (см. `js/_index.js`)
 - Используют его: никто
 - Public API: `sbMkSubNav`
 - COMP_CSS: `sub-nav`

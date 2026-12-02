@@ -1,0 +1,16 @@
+/* Generated from js/tokens.js by tools/package-wave-background.py. Do not edit. */
+/* Optional standalone colors. Existing DS consumers use their DS tokens instead. */
+:root, [data-theme="light"] {
+  --primary: #017BFF;
+  --text-secondary: #8798AD;
+  --gold-light: #FFE998;
+  --gold-deep: #57370D;
+  --surface-1: #F5F6F7;
+}
+[data-theme="dark"] {
+  --primary: #0A84FF;
+  --text-secondary: #8899AA;
+  --gold-light: #FFE998;
+  --gold-deep: #57370D;
+  --surface-1: #141C29;
+}

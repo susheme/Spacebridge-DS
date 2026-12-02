@@ -123,3 +123,104 @@ Desktop navigation is centered against the entire Navigation Bar. Admin uses
 the native dropdown for SLA Profiles & Templates, Accounts, Backups and Settings;
 these destinations currently display explicit placeholders. Clicking Admin opens Notifications; its chevron (or Arrow Down on the focused
 button) opens the section dropdown. Notifications are also accessible through the bell button.
+
+## Log in (local demo)
+
+Open the avatar menu → **Log out** to show the login page in this application.
+Use `admin` / `admin` (case-sensitive; surrounding username whitespace is ignored,
+password whitespace is significant). The form supports Enter, required-field errors,
+incorrect-credentials feedback, password masking and Caps Lock feedback.
+Labels use the shared Title S style; the Fieldset uses Header M.
+The signed-out state survives reloads in the current tab via sessionStorage;
+credentials are never persisted. This is a UI demo, not server authentication.
+Production must replace the local comparison with a server-managed session.
+
+**I forgot the password** and the secondary **Classic Design** button are clickable
+placeholders with no action. On the login page, Classic Design follows the theme
+control in the Nav Bar. After login, Classic Design is an item in the avatar menu. The login background uses slow decorative SVG waves.
+
+Files: `auth.js` (demo behavior), `auth.css` (composition), with shared DS
+[Password Input](../../docs/wiki/components/password.md),
+[Fieldsets](../../docs/wiki/components/fieldsets.md),
+[Nav Bar](../../docs/wiki/components/nav-bar.md) and
+[GUI composition](../../docs/wiki/infra/gui-composition.md).
+
+The login uses the shared [Form Login](../../docs/wiki/components/form-login.md)
+composition: Header M with user icon, a separate Caption, plain masked password
+input, and a full-width action. Recovery remains enabled as a left-aligned DS Link
+with the `question-line` S icon. Validation messages expand/collapse in
+place with reduced-motion support; empty forms reserve no error-message space.
+
+
+### Login background
+
+NMS mounts the shared [Wave Background](../../effects/wave-background/README.md)
+from `effects/wave-background/wave-background.js` and its matching CSS. There is
+no NMS copy of the renderer. `auth.js` passes `exclude: '.sb-form-login,.nms-top'`
+and calls the returned disposer before removing the login page.
+
+The shared runtime renders 18 SVG curves with a single stroke per curve.
+Their control points share a 32-second eased bend cycle. The right-hand end
+opens/closes around the ribbon centre: gaps vary from 20 to 24 SVG units at
+the far endpoint. The change increases gradually to the right; left spacing
+stays fixed. Shared phases and positive gaps prevent strand crossings.
+A shared gradient contains the muted base color and the gold band. The ribbon
+also translates as one CSS layer over a 36-second round trip.
+
+The gold band crosses the curves in 10 seconds using animated `x1`/`x2`
+endpoints. Avoid animated `gradientTransform`: WebKit may update its matrix
+without repainting the gradient in the stroke. The band ends match the base
+color, and the band leaves the viewport before the next cycle. Gold runs
+autonomously, including on touch screens; hover does not restart its phase.
+
+A fine pointer gently bends nearby strands by up to 5.5 CSS px within a 110px
+horizontal radius. Response eases in over approximately 100ms. A Primary-colored
+trail stays on those same strokes and fades over 800ms. Four sampled contacts
+plus the current contact bound the history. Moving over the form/navbar ends
+the interaction, even if the pointer continues moving there.
+
+Idle geometry and gold motion use native SVG animation with no JS frame loop.
+During interaction, one frame loop temporarily updates only affected strands.
+Exact cubic subdivisions and tangent-preserving offsets keep the local bend
+smooth. Restoring native animation uses its absolute time and the same spline,
+so the curve resumes at the matching pose. Each strand owns a reusable gradient
+with 32 stops; colors come from computed DS tokens. Stop color and opacity are
+interpolated separately, matching native SVG. There are no duplicate highlight
+strokes, filters, canvas textures or growing trail nodes. The JS loop stops
+after the trail and deformation settle.
+
+Reduced Motion disables drift/deformation and pauses the SVG timeline. Hidden tabs
+and offscreen hosts pause animation; leaving login releases listeners and pending work. The
+background is aria-hidden and pointer-transparent. Resizing and theme changes
+preserve the login form and its draft.
+
+Palette: `--gold-light` (#FFE998), `--gold-deep` (#57370D), `--gradient-gold`.
+
+Browser regression (Node + Playwright, no preview server):
+
+```sh
+node tests/browser/login-background.cjs
+node tests/browser/login-wave-interaction.cjs
+```
+
+Optional environment variables: `PLAYWRIGHT_MODULE` (module path),
+`BROWSER` (`chromium` or `webkit`), `BROWSER_EXECUTABLE` (installed executable),
+`ARTIFACT_DIR` (default `/tmp/nms-login-background`). Use a separate temporary
+browser profile, which Playwright creates by default. When installing extra test
+browsers, set `PLAYWRIGHT_SKIP_BROWSER_GC=1` to preserve other cached revisions.
+
+The background test covers full autonomous drift/bend cycles. It checks 120 exact 60Hz
+Retina edge crops through the gold band, the bend reversal and loop seams, both
+themes, Reduced Motion, mobile widths, draft retention and login/logout cleanup.
+It saves a report and PNG sequences; edge contrast checks detect sudden changes
+without diluting the result with empty background pixels. Inspect those crops
+and loop seams visually too. Report the browser actually tested: passing this
+check does not establish smoothness in a different engine or on every device.
+
+The interaction test checks actual local displacement, Primary pixels and their
+decay, unchanged distant geometry/color, rapid re-entry, bounded DOM, native
+animation handoffs, both themes, Reduced Motion and touch behavior.
+
+Rollback checkpoint before autonomous gold/local interaction:
+`fc6c123`, branch `codex/nms-login-waves-stable-2026-12-02`. This preserves the
+complete source/DS snapshot without replacing the current working tree.

@@ -2,12 +2,12 @@
 
 > Заголовок секции со слотами; sticky-вариант сознательно НЕ вынесен в компонент — см. BACKLOG.md.
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-12-02), между маркерами руками не править -->
 **Факты из кода:**
 - Файлы: `js/components/section-header.js` (300 строк) + `css/components/section-header.css` (65 строк)
-- Load order: 28/54 в `index.html`
+- Load order: 28/57 в `index.html`
 - Deps: `buttons`, `popover`, `context-menu` (см. `js/_index.js`)
-- Используют его: `side-navigation`
+- Используют его: `side-navigation`, `fieldsets`
 - Public API: `sbMkSectionHeader`, `sbMkSectionHeaderActions`, `sbSectionHeaderSyncMenu`
 - COMP_CSS: `sectionHeader`
 <!-- GEN:END -->

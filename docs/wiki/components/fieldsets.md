@@ -1,5 +1,15 @@
 # Fieldsets
 
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-12-02), между маркерами руками не править -->
+**Факты из кода:**
+- Файлы: `js/components/fieldsets.js` (111 строк) + `css/components/fieldsets.css` (77 строк)
+- Load order: 54/57 в `index.html`
+- Deps: `header-l`, `header-m`, `action-bar`, `grid-system`, `section-header`, `input`, `selectors`, `file-uploader` (см. `js/_index.js`)
+- Используют его: `form-login`
+- Public API: `sbMkFieldsetSection`, `sbMkFieldset`
+- COMP_CSS: `fieldsets`
+<!-- GEN:END -->
+
 One Line View / Two Line View — оболочка формы по спецификации пользователя от 18.11.2026.
 
 - Фабрика: `sbMkFieldset({ header, headerSize, body, sections, view, actions, cls, attrs })`.
@@ -28,3 +38,15 @@ Chromium: проверены ширины 1280 и 320, направление с
 В Two Line View можно смешивать поля с верхней меткой и штатные `sbMkField` / `sbMkSelField` с `{label, twoRow:true}`. Горизонтальная строка: метка слева, контрол справа, колонки равные; ограничение max-width остаётся на контроле. При ширине тела <=360px метка переносится наверх. One Line View сохраняет поля в адаптивном ряду.
 
 При наличии прямого дочернего Action Bar нижний padding оболочки равен 0: нижний отступ обеспечивает сам Action Bar. Без Action Bar сохраняется базовый padding-bottom 16px.
+
+## Login dimension tokens
+
+The Dimensions mode exports define a separate login size range, identical in
+Mobile, Tablet and Desktop: width 320–384px; height 320–640px.
+Generated variables: `--fieldset-login-min-width`, `--fieldset-login-max-width`,
+`--fieldset-login-min-height`, `--fieldset-login-max-height`.
+These tokens describe login composition bounds; the default Fieldset continues
+using its existing `--fieldset-*` dimensions.
+
+The [Form Login](form-login.md) composition uses the login width tokens and the
+general 320–800px height limits, as explicitly specified in its supplied layout.

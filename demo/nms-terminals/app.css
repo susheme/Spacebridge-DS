@@ -248,3 +248,14 @@ body{margin:0;height:100dvh;overflow:hidden;background:var(--surface-1);color:va
  .nms-top .sb-nav-bar-button{display:inline-flex}
  .nms-top .sb-nav-bar-right{margin-left:auto}
 }
+/* Keep all global actions reachable when Classic Design cannot fit beside icons. */
+@media(max-width:480px){
+ .nms-top .sb-nav-bar{height:auto;min-height:var(--btn-primary-max-height)}
+ .nms-top .sb-nav-bar-right{flex-wrap:wrap;justify-content:flex-end;min-width:0;flex:1;padding-block:var(--pad-vert-8)}
+}
+@media(max-width:480px){
+ .nms-top .sb-nav-bar{min-width:0;max-height:none}
+ .nms-top .sb-nav-bar .sb-nav-bar-logo-full,.nms-top .sb-nav-bar .sb-nav-bar-logo-title{display:none}
+ .nms-top .sb-nav-bar .sb-nav-bar-logo-compact{display:inline-flex}
+ .nms-top .sb-nav-bar-right>*{flex-shrink:0}
+}

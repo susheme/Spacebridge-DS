@@ -94,6 +94,22 @@ Spacebridge-DS/
 └── README.md                   # This file
 ```
 
+## Wave Background
+
+[Wave Background](effects/wave-background/README.md) is a standalone SVG effect
+shared by the DS playground and NMS login. It includes an autonomous gold sweep,
+local pointer deformation and a fading Primary trail. Mount it only where needed;
+dispose it when leaving the page. Static mode, scoped themes, reduced motion and
+hidden/offscreen pausing are supported.
+
+- Preview: open `index.html#wave-background` or follow Animated Backgrounds in Getting Started.
+- Source and integration: [effects/wave-background](effects/wave-background/README.md).
+- Developer bundle: [Wave Background 1.16.0](downloads/spacebridge-wave-background-1.16.0.zip).
+- Rebuild: `python3 tools/package-wave-background.py`.
+
+The existing styles package remains CSS-only. The effect ships separately with
+its JavaScript, CSS, optional generated color tokens, an example and agent rules.
+
 ## Tokens
 
 Spacebridge DS treats the Figma export as the **single source of truth**. A token is added to the codebase only when it exists in the corresponding Figma JSON; nothing is improvised.

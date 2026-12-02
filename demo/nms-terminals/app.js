@@ -101,15 +101,16 @@ function groupNav(withHeading=true){
  }).replace(/onclick="sbSideNavRow\(this, true, false\)"/g,()=> 'onclick="'+action('branch:'+branches[branchIndex++].name)+'"');
 }
 const adminSections=['Notifications','SLA Profiles & Templates','Accounts','Backups','Settings'];
-function navbar(){
+function navbar(login=false){
  return sbMkNavBar({floating:true,
- button:button('','Navigation','menu-line','secondary','l','nms-menu'),
+ button:login?'':button('','Navigation','menu-line','secondary','l','nms-menu'),
  logo:'<img class="nms-logo" src="../../products-names/Logo Only=False, One String=True, Label=True, Name=Spacebridge.svg" alt="Spacebridge">',logoCompact:'<span class="sb-brand nms-brand">NMS</span>',
  logoTitle:'<span class="sb-caption nms-product-caption">| NMS</span>',
- tabs:['Monitoring','HUB Equipment','Frequency Plan','Terminals','Admin'].map(label=>({label,selected:label===section||(label==='Admin'&&adminSections.includes(section)),disabled:!['Terminals','Admin'].includes(label),...(label==='Admin'?{hasChevron:true,menuItems:adminSections.map(name=>({label:name,selected:section===(name==='Notifications'?'Admin':name)}))}:{})})),
- rightSlot:[button('','Notifications','notification-3-line','secondary','l'),
+ tabs:login?[]:['Monitoring','HUB Equipment','Frequency Plan','Terminals','Admin'].map(label=>({label,selected:label===section||(label==='Admin'&&adminSections.includes(section)),disabled:!['Terminals','Admin'].includes(label),...(label==='Admin'?{hasChevron:true,menuItems:adminSections.map(name=>({label:name,selected:section===(name==='Notifications'?'Admin':name)}))}:{})})),
+ rightSlot:[...(login?[]:[button('','Notifications','notification-3-line','secondary','l')]),
  sbMkButton({icon:document.documentElement.dataset.theme==='dark'?'moon-fill':'sun-line',attrs:' id="themeBtn" data-action="theme" aria-label="Switch theme"'}),
- context([['Local demo · no server connection','About','user-line']],sbMkAvatar({initials:'G',attrs:'role="button" tabindex="0" aria-label="User menu"'}))]
+ ...(login?[button('Classic Design','Classic Design','','secondary','l')]:[]),
+ ...(login?[]:[context([['About','About'],['Classic Design','Classic Design'],['Log out','Log out']],sbMkAvatar({initials:'G',attrs:'role="button" tabindex="0" aria-label="User menu"'}))])]
  });
 }
 function title(){
@@ -485,6 +486,8 @@ function bindNavigation(){
  root.querySelectorAll('.sb-nav-btn-dropdown .sb-ctx-cell').forEach((el,i)=>{el.onclick=()=>{sbPopoverCloseAll();act('section:'+(adminSections[i]==='Notifications'?'Admin':adminSections[i]));};});
 }
 function render(){
+ nmsAuth.disposeBackground();
+ if(nmsAuth.loggedOut()){nmsAuth.mount(root,navbar(true),()=>{section='Terminals';render();});return;}
  if(section==='Admin'||adminSections.includes(section)){
  root.innerHTML='<div class="nms-top">'+navbar()+'</div><div class="nms-layout"><main class="nms-main" id="nms-admin-content"></main></div><div class="nms-info">'+sbMkInfoFooter({align:'center',slots:[{text:'© 2026 Spacebridge'},{text:'NMS · Local demo'},{text:'No server connection'}]})+'</div><div id="nms-modal"></div>';
  bindNavigation();
@@ -536,6 +539,10 @@ function saveForm(){
 }
 async function act(action){
  const [kind,...parts]=action.split(':'),value=parts.join(':');
+ if(kind==='theme'){toggleTheme();return;}
+ if(kind==='Classic Design')return;
+ if(kind==='Log out'){if(editor){requestEditorExit(action);return;}sbPopoverCloseAll();if(modal)close();nmsAuth.logout();render();return;}
+ if(nmsAuth.loggedOut())return;
  if(kind==='Notifications'){act('section:Admin');return;}
  if(kind==='section'){if(editor){requestEditorExit(action);return;}if(modal)close();section=value;groupsOpen=false;render();return;}
  if(kind==='editorDiscard'){const next=pendingEditorExit;finishEditor(next);return;}
@@ -567,7 +574,6 @@ async function act(action){
  if(kind==='Groups'){setDrawer('groups',!groupsOpen);return;}
  if(kind==='Close navigation'){close();return;}
  if(kind==='Close groups'){setDrawer('groups',false);return;}
- if(kind==='theme'){toggleTheme();return;}
  if(kind==='Close'){const update=modal==='Columns';close();if(update)render();return;}
  if(kind==='Save'){saveForm();return;}
  if(kind==='column'){hiddenColumns.has(value)?hiddenColumns.delete(value):hiddenColumns.add(value);document.querySelector('#nms-overlay .sb-overlay-content').innerHTML=modalBody();return;}
@@ -634,6 +640,6 @@ window.addEventListener('popstate',()=>{
  if(editorDirty()){history.pushState({nmsEditor:editor.id},'');requestEditorExit();}
  else finishEditor();
 });
-let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(modal)return;viewport=innerWidth;if(viewport>=1200)groupsOpen=false;render();},120);});
+let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(modal)return;viewport=innerWidth;if(nmsAuth.loggedOut())return;if(viewport>=1200)groupsOpen=false;render();},120);});
 render();
 })();

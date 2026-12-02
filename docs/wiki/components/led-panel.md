@@ -2,10 +2,10 @@
 
 > LED Panel — скелет; заметки заполняются по ходу работы.
 
-<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-11-10), между маркерами руками не править -->
+<!-- GEN:BEGIN — собрано `jsc tools/gen-wiki.js` (2026-12-02), между маркерами руками не править -->
 **Факты из кода:**
 - Файлы: `js/components/led-panel.js` (151 строк) + `css/components/led-panel.css` (40 строк)
-- Load order: 42/54 в `index.html`
+- Load order: 42/57 в `index.html`
 - Deps: `status` (см. `js/_index.js`)
 - Используют его: `sub-nav`
 - Public API: `sbMkLedPanel`

@@ -33,3 +33,11 @@ Without a subtitle, existing row-height constraints remain unchanged.
 
 The title retains H6 typography and horizontal ellipsis. Vertical padding adds
 space for glyph descenders outside the font's line box, preventing clipping.
+
+
+## Размер кнопок действий
+
+`sbMkHeaderMActions({ inline, more, size: 'm' })` задаёт Button M (32px)
+для inline-кнопок и More. По умолчанию фабрика DS сохраняет `size: 'l'` (40px).
+В NMS передаётся `size: 'm'`. Для кнопок в произвольных слотах используйте
+`sbMkButton({ size: 'm', … })`; не переопределяйте геометрию через CSS хедера.

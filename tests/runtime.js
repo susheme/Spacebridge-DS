@@ -13,7 +13,7 @@ load('tests/lib/dom.js');
 var FACTORY_ARGS = {
   sbMkSideNav:      [{ variant: 'menu', embedded: true, tree: [{ role: 'item', label: 'Item' }] }],
   sbMkActionBar:    [{ buttons: [{ label: 'OK', variant: 'primary' }, { label: 'Delete', critical: true }] }],
-  sbMkButton:       [{ label: 'Button' }, { icon: 'add-line' }, { label: 'X', variant: 'primary', size: 's', critical: true }],
+  sbMkButton:       [{ label: 'Button' }, { icon: 'add-line' }, { label: 'X', variant: 'primary', size: 's', critical: true }, { label: 'Medium', size: 'm' }, { icon: 'add-line', size: 'm' }],
   sbMkButtonWithLabel: [{ icon: 'add-line', text: 'Label', side: 'left' }],
   sbMkPagination:   [{ total: 40, pageSize: 10, currentPage: 2 }],
   sbMkTabBar:       [['Tab', 'Tab']],
@@ -27,8 +27,8 @@ var FACTORY_ARGS = {
   sbMkHeaderM:      [{ title: 'Headline' }],
   sbMkHeaderS:      [{ title: 'Headline' }],
   sbMkHeaderXS:     [{ title: 'Headline' }],
-  sbMkHeaderLActions: [{ inline: [{ type: 'icon', icon: 'add-line', label: 'Add' }] }],
-  sbMkHeaderMActions: [{ inline: [{ type: 'icon', icon: 'add-line', label: 'Add' }] }],
+  sbMkHeaderLActions: [{ inline: [{ type: 'icon', icon: 'add-line', label: 'Add' }] }, { size: 'm', inline: [{ type: 'text', label: 'Export' }] }],
+  sbMkHeaderMActions: [{ inline: [{ type: 'icon', icon: 'add-line', label: 'Add' }] }, { size: 'm', inline: [{ type: 'text', label: 'Export' }] }],
   sbMkHeaderSActions: [{ inline: [{ type: 'icon', icon: 'add-line', label: 'Add' }] }],
   sbMkSectionHeaderActions: [{ inline: [{ type: 'icon', icon: 'add-line', label: 'Add' }] }],
   sbMkToolBarActions: [{ inline: [{ icon: 'add-line', label: 'Add' }] }],
@@ -297,7 +297,7 @@ suite('Целостность разметки', function () {
       'sb-btn': 0,
       'sb-btn-primary': 1, 'sb-btn-secondary': 1, 'sb-btn-text': 1, 'sb-btn-link': 1,
       'sb-btn-critical': 2,
-      'sb-btn-sm': 3, 'sb-btn-mini': 3,
+      'sb-btn-sm': 3, 'sb-btn-md': 3, 'sb-btn-mini': 3,
       'sb-btn-icon': 4, 'sb-btn-icon-2': 4,
       'sb-btn-loading': 5,
     };

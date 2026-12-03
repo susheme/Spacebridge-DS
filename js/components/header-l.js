@@ -98,19 +98,22 @@ window.COMP_CSS.headerL = `.sb-header-l {
   //   inline: [{ type: 'icon', icon: 'add-line', label: 'Add' },
   //            { type: 'text', label: 'Action' }]
   //   more:   { items: [{ icon: 'file-copy-line', label: 'Copy' }, ...] }
+  //   size:   'l' (40px default) | 'm' (32px) | 'mini' (24px), including More.
   //
   // If `more` is omitted but `inline` exists, a More button is still
   // rendered so narrow users have a way to access the actions.
-  // inline item: { type:'icon'|'text', icon, label, variant?, critical? } —
+  // inline item: { type:'icon'|'text', icon, iconLeft?, label, variant?, critical? } —
+  // iconLeft adds an icon to a text button and is also used in More;
+  // icon alone keeps its existing menu-only meaning for text buttons.
   // variant/critical прокидываются в sbMkButton (primary-акцент главного
   // действия экрана); зеркала в More-меню остаются обычными ячейками.
-  function mkHeaderLActions({ inline = [], more } = {}) {
+  function mkHeaderLActions({ inline = [], more, size = 'l' } = {}) {
     const inlineHtml = inline.map(a => {
       if (a.type === 'icon') {
-        return sbMkButton({ icon: a.icon, variant: a.variant, critical: a.critical, cls: 'sb-header-l-action' });
+        return sbMkButton({ icon: a.icon, size, variant: a.variant, critical: a.critical, cls: 'sb-header-l-action' });
       }
       // text button
-      return sbMkButton({ label: a.label, variant: a.variant, critical: a.critical, cls: 'sb-header-l-action' });
+      return sbMkButton({ label: a.label, icon: a.iconLeft, size, variant: a.variant, critical: a.critical, cls: 'sb-header-l-action' });
     }).join('');
 
     const hasInline = inline.length > 0;
@@ -125,7 +128,7 @@ window.COMP_CSS.headerL = `.sb-header-l {
     // dropdown has any other iconed cells (mixing iconed/non-iconed cells in
     // the same card looks inconsistent).
     const extraCells = inline.map(a => {
-      const iconLeft = a.icon || (a.type === 'icon' ? a.icon : undefined);
+      const iconLeft = a.icon || a.iconLeft;
       const cellHtml = sbMkContextCell({ iconLeft, label: a.label, mode: 'action' });
       // mkContextCell returns a <div class="sb-ctx-cell …">; inject the extra class.
       return cellHtml.replace('class="sb-ctx-cell', 'class="sb-ctx-cell sb-header-l-menu-extra');
@@ -137,7 +140,7 @@ window.COMP_CSS.headerL = `.sb-header-l {
 
     const moreBlock = sbMkPopover({
       wrapCls: 'sb-header-l-more' + (moreItems.length === 0 ? ' is-menu-only' : ''),
-      trigger: sbMkButton({ icon: 'more-2-line' }),
+      trigger: sbMkButton({ icon: 'more-2-line', size }),
       content: sbMkContextCard(extraCells + moreCells),
       placement: 'bottom-end',
       onOpen: 'sbHeaderLSyncMenu',

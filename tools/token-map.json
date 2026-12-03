@@ -25,6 +25,8 @@
     "Buttons/Primary & Text/Size/Min Width": "--btn-primary-min-width",
     "Buttons/Primary & Text/Size/Max Height": "--btn-primary-max-height",
     "Buttons/Primary & Text/Size/Min Height": "--btn-primary-min-height",
+    "Buttons/Medium/Min Height": "--btn-medium-min-height",
+    "Buttons/Medium/Max Height": "--btn-medium-max-height",
     "Buttons/Rounded/Max Height": "--btn-rounded-max-height",
     "Buttons/Rounded/Max Width": "--btn-rounded-max-width",
     "Buttons/Rounded/Min Width": "--btn-rounded-min-width",

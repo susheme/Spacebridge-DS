@@ -36,6 +36,8 @@ const navigation = sbMkSideNav({
 
 Put Nav Bar above the application body. Place Side Navigation alongside Page. Keep the panel Header outside `.app-panel-scroll`. The host provides a bounded height, `min-height: 0` on flex ancestors, and `overflow: auto` on the content area. Follow `conventions/sticky-headers.md` for scroll ownership.
 
+When navigation removes the focused control, focus the destination heading with `tabindex="-1"` and `.sb-focus-destination`. Return focus to the initiating control when it is still available. A scroll region that needs a Tab stop uses `.sb-scroll-region` with an accessible label. Its keyboard focus appears along the top edge of the region. Interactive controls keep their own focus indicators.
+
 Do not replace Page's width and gutter tokens with arbitrary page widths. Host overrides may remove a Header's demo max-width or align its upper corners to the panel. Keep these overrides scoped to the application.
 
 ## Navigation Bar

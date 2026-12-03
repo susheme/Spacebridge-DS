@@ -200,6 +200,18 @@
           ]
         }
       }
+    },
+    "Medium": {
+      "Min Height": {
+        "$type": "number",
+        "$value": 32,
+        "$description": "Button M: approved DS size, 2026-12-02. Local token pending Figma sync."
+      },
+      "Max Height": {
+        "$type": "number",
+        "$value": 32,
+        "$description": "Button M: approved DS size, 2026-12-02. Local token pending Figma sync."
+      }
     }
   },
   "Gap": {

@@ -25,9 +25,9 @@ icon → loading → cls. Иконка без лейбла → icon-only авт�
 icon-only → `.sb-btn-icon-2` (68px).
 
 **Три грабли захода:**
-1. `iconSize` НЕ выводится из `size` — S-иконки рисуются своим path'ом из
-   `ICON_PATHS_S`, подмена меняет геометрию глифа, а не масштаб. В бою sm-кнопки
-   миксуют 'L' и 'S'; при миграции сохранял как было.
+1. S-иконки рисуются своим path'ом из `ICON_PATHS_S`; это геометрия глифа,
+   а не масштаб. У Button M по умолчанию `iconSize: 'S'`; у остальных
+   размеров сохранены прежние значения. Явный `iconSize` имеет приоритет.
 2. `buttons.js` пришлось двигать в `index.html` на позицию 2 (после chevron):
    badge и snackbar зовут `sbMkButton` при РЕГИСТРАЦИИ, а `sbRegister` трогает
    `config.sections` сразу — геттер `get sections()` не спасает, в отличие от
@@ -55,3 +55,30 @@ IIFE-скриптом, как lang switcher). `grep '<button.*class="sb-btn'` п
 **После миграции памяти:** `ca6e6ab` — добавлен вариант Link.
 
 Icon-only Small и Mini используют одинаковый компактный размер 24×24 и штатные отступы. Icon-only не растягивается и не сжимается во flex-контейнере; текстовый Mini сохраняет собственные ограничения ширины. Не компенсировать размеры кнопки локальным padding:0 или flex:1.
+
+Стандартный Button имеет height и min-height по `--btn-primary-min-height`
+(40 px во всех режимах Figma). Mini/Link и Icon-only Small сохраняют минимум
+24 px. Legacy Text S задаёт собственный минимум 32 px.
+
+
+## Button M · 32 px
+
+`sbMkButton({ size: 'm' })` использует класс `sb-btn-md`. Высота, минимум и
+максимум равны 32px для Primary, Secondary и Text. Icon-only имеет размер
+32×32px; форма с двумя иконками сохраняет ширину 68px. Типографика — Button,
+иконки по умолчанию — S (16px). Размер сохраняется при hover, focus, disabled,
+loading и critical. Legacy `size: 's'` сохраняет поведение существующих вызовов.
+
+В Buttons playground селектор Size содержит L · 40 px, M · 32 px и Mini · 24 px.
+Он управляет текстовыми и icon-only кнопками. Link сохраняет собственную
+высоту 24px: селектор недоступен, при смене варианта прежний размер восстанавливается.
+Экспорт HTML/CSS отражает выбранный размер.
+
+В NMS кнопки Header L, Header M и Sub Nav по умолчанию используют M.
+Filter в Sub Nav использует Text с иконкой. Размер Action Bar — 40px,
+пагинации — 24px.
+
+Токены `Buttons/Medium/Min Height` и `Buttons/Medium/Max Height` добавлены в
+локальные Dimensions для Mobile, Tablet и Desktop по решению от 02.12.2026.
+Их CSS-имена: `--btn-medium-min-height` и `--btn-medium-max-height`.
+Локальные JSON отмечены как pending Figma sync; файл Figma автоматически не обновляется.

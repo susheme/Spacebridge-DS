@@ -1,15 +1,15 @@
 /* Файл собран tools/gen-pkg.js — руками не править. */
 
 /* --- [SYNC:buttons] Buttons ---
-   Figma: h=40px(L)/32px(S), pad=8px 16px(L)/6px 12px(S),
-   radius=8px, border=1.5px, font=15px/600(L) 13px/600(S),
-   gap=8px, icon=24px(L)/16px(S), min-w=112px */
+   L: 40px; M: 32px; Mini: 24px. Legacy S remains compatible.
+   M uses Button typography and S (16px) icons. */
 .sb-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--gap-horiz-s);
   height: var(--btn-primary-min-height);
+  min-height: var(--btn-primary-min-height);
   padding: 0 var(--pad-horiz-16);
   min-width: var(--btn-primary-min-width);
   border-radius: var(--radius-8);
@@ -45,8 +45,16 @@
 .sb-icon-wrap svg { display: block; }
 
 /* ── Size S ── */
-.sb-btn-sm { height: 32px; padding: 0 var(--pad-horiz-16); font-size: var(--body-font-size-m); min-width: 80px; }
+.sb-btn-sm { height: 32px; min-height: 32px; padding: 0 var(--pad-horiz-16); font-size: var(--body-font-size-m); min-width: 80px; }
 .sb-btn-sm svg { width: 16px; height: 16px; }
+
+/* Medium: 32px for both text and icon-only controls; existing Button typography. */
+.sb-btn-md {
+  height: var(--btn-medium-max-height);
+  min-height: var(--btn-medium-min-height);
+  max-height: var(--btn-medium-max-height);
+}
+.sb-btn-md svg { width: 16px; height: 16px; }
 
 /* ── Size Mini ── 24px текстовая кнопка (Figma Buttons-Rounded-S box +
    типографика Button-Mini 12/500/10). Для плотных мест: Snackbar-действия
@@ -86,6 +94,12 @@
 /* ── Icon-only 2 Icons ── */
 .sb-btn-icon-2          { min-width: unset; width: var(--btn-rounded-max-width); padding: var(--pad-horiz-4); gap: var(--gap-horiz-xs); }
 .sb-btn-icon-2.sb-btn-sm { width: 52px; padding: var(--pad-horiz-4); gap: var(--gap-horiz-xs); }
+.sb-btn-md.sb-btn-icon {
+  width: var(--btn-medium-max-height);
+  min-width: var(--btn-medium-min-height);
+  max-width: var(--btn-medium-max-height);
+}
+.sb-btn-md.sb-btn-icon-2 { flex: 0 0 auto; }
 
 /* ── PRIMARY ── */
 .sb-btn-primary {

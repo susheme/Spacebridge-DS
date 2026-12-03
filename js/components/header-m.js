@@ -117,12 +117,13 @@ window.COMP_CSS.headerM = `.sb-header-m {
   // Same shape as mkHeaderLActions: inline buttons (visible wide / hidden
   // narrow), More button with dropdown card containing native items + the
   // surfaced inline actions (.sb-header-m-menu-extra).
-  function mkHeaderMActions({ inline = [], more } = {}) {
+  // size: 'l' (40px default) | 'm' (32px) | 'mini' (24px), including More.
+  function mkHeaderMActions({ inline = [], more, size = 'l' } = {}) {
     const inlineHtml = inline.map(a => {
       if (a.type === 'icon') {
-        return sbMkButton({ icon: a.icon, variant: a.variant, critical: a.critical, cls: 'sb-header-m-action' });
+        return sbMkButton({ icon: a.icon, size, variant: a.variant, critical: a.critical, cls: 'sb-header-m-action' });
       }
-      return sbMkButton({ label: a.label, variant: a.variant, critical: a.critical, cls: 'sb-header-m-action' });
+      return sbMkButton({ label: a.label, size, variant: a.variant, critical: a.critical, cls: 'sb-header-m-action' });
     }).join('');
 
     const hasInline = inline.length > 0;
@@ -141,7 +142,7 @@ window.COMP_CSS.headerM = `.sb-header-m {
 
     return inlineHtml + sbMkPopover({
       wrapCls: 'sb-header-m-more' + (moreItems.length === 0 ? ' is-menu-only' : ''),
-      trigger: sbMkButton({ icon: 'more-2-line' }),
+      trigger: sbMkButton({ icon: 'more-2-line', size }),
       content: sbMkContextCard(extraCells + moreCells),
       placement: 'bottom-end',
       onOpen: 'sbHeaderMSyncMenu',

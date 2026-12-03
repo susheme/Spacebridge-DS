@@ -28,6 +28,14 @@ body {
 a { color: var(--primary); text-decoration: none; }
 a:hover { color: var(--primary); }
 
+/* A destination heading receives focus after navigation and stays out of the tab order. */
+.sb-focus-destination[tabindex="-1"]:focus { outline: none; }
+
+/* Show keyboard focus on scroll regions along the top edge of the viewport. */
+.sb-scroll-region { border-block-start: var(--border-width-2) solid transparent; }
+.sb-scroll-region:focus { outline: none; }
+.sb-scroll-region:focus-visible { border-block-start-color: var(--primary); }
+
 ::selection {
   background: var(--primary);
   color: var(--background);
